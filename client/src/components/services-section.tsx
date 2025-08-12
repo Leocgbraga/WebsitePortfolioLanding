@@ -65,6 +65,7 @@ export default function ServicesSection() {
               <Button 
                 className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
                 data-testid="button-get-started-refresh"
+                onClick={() => scrollToSection('contact')}
               >
                 Get Started
               </Button>
@@ -103,6 +104,7 @@ export default function ServicesSection() {
               <Button 
                 className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
                 data-testid="button-get-started-overhaul"
+                onClick={() => scrollToSection('contact')}
               >
                 Get Started
               </Button>
