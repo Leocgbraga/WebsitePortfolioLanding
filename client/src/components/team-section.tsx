@@ -77,8 +77,7 @@ export default function TeamSection() {
             Daedastream was founded by passionate developers who recognized the need for high-quality, 
             custom digital solutions in today's competitive landscape. We believe that every organization 
             deserves a digital presence that truly represents their unique identity and connects 
-            meaningfully with their audience. Our mission is to bridge the gap between vision and reality, 
-            creating digital experiences that not only look exceptional but drive real results.
+            meaningfully with their audience.
           </p>
         </motion.div>
       </div>
