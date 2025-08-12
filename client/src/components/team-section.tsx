@@ -64,6 +64,22 @@ export default function TeamSection() {
             </Card>
           </motion.div>
         </div>
+        
+        {/* Team Description */}
+        <motion.div 
+          className="mt-12 sm:mt-16 max-w-4xl mx-auto text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-lg text-ds-night/80 leading-relaxed" data-testid="text-team-description">
+            Daedastream was started by passionate developers who recognized the need for high-quality, 
+            custom digital solutions in today's competitive landscape. We believe that every business 
+            deserves a digital presence that truly represents their unique value proposition and connects 
+            meaningfully with their audience. It's not.
+          </p>
+        </motion.div>
       </div>
     </section>
   );
