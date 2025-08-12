@@ -157,11 +157,12 @@ const WebsiteCarousel = () => {
               key={currentIndex}
               src={websites[currentIndex].url}
               title={websites[currentIndex].title}
-              className="w-full h-full border-none"
+              className="w-full h-full border-none pointer-events-none"
               onLoad={handleIframeLoad}
               onError={handleIframeError}
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               data-testid="website-iframe"
+              style={{ overflow: 'hidden' }}
             />
           </div>
 
@@ -242,7 +243,7 @@ const WebsiteCarousel = () => {
                     src={website.url}
                     title={website.title}
                     className="w-full h-full border-none pointer-events-none scale-50 origin-top-left"
-                    style={{ width: '200%', height: '200%' }}
+                    style={{ width: '200%', height: '200%', overflow: 'hidden' }}
                     sandbox="allow-scripts allow-same-origin"
                     data-testid={`grid-iframe-${index}`}
                   />
