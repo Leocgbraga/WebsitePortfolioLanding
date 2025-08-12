@@ -85,17 +85,20 @@ export default function ServicesSection() {
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Complete redesign from scratch
+                  Everything in our refresh package +
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Content development
+                  Complete architecture build
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Advanced functionality
+                  Content consulting
                 </li>
-
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  And much more!
+                </li>
               </ul>
               <Button 
                 className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
