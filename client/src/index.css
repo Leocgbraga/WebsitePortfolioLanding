@@ -90,14 +90,8 @@
   0% {
     background-position: 0% 50%;
   }
-  25% {
-    background-position: 50% 0%;
-  }
   50% {
     background-position: 100% 50%;
-  }
-  75% {
-    background-position: 50% 100%;
   }
   100% {
     background-position: 0% 50%;
@@ -105,15 +99,14 @@
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, 
+  background: linear-gradient(45deg, 
     #ffffff 0%, 
-    #D8E6FF 20%, 
-    #2D80FF 40%, 
-    #D8E6FF 60%, 
-    #ffffff 80%, 
-    #D8E6FF 100%);
-  background-size: 600% 600%;
-  animation: heroGradient 3s ease-in-out infinite;
+    #D8E6FF 25%, 
+    #E3F2FD 50%, 
+    #D8E6FF 75%, 
+    #ffffff 100%);
+  background-size: 300% 300%;
+  animation: heroGradient 12s ease-in-out infinite;
 }
 
 @layer utilities {
