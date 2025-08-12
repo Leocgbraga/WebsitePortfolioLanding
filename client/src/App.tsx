@@ -22,10 +22,10 @@ function App() {
   useEffect(() => {
     const websites = [
       "https://cute-flan-2a4d7b.netlify.app/",
-      "https://sacred-harbor-7s9hcqhq5z.replit.app",
-      "https://simple-church-template.netlify.app/",
       "https://ellaryandoula.com",
+      "https://sacred-harbor-7s9hcqhq5z.replit.app",
       "https://aerocell.replit.app",
+      "https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app",
       "https://nai-wireless-landing-7s9hcqhq5z.replit.app",
       "https://www.playordraw.com"
     ];

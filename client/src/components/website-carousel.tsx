@@ -154,6 +154,14 @@ const WebsiteCarousel = () => {
             websiteUrl: website.url,
             errorType: 'iframe-load-error'
           });
+          
+          // Mark as preloaded even if error to prevent infinite loading
+          setPreloadedFrames(prev => new Set(prev).add(index));
+          
+          // If current iframe fails, hide loading
+          if (index === currentIndex) {
+            setIsLoading(false);
+          }
         };
         
         // Add to document for preloading
@@ -188,10 +196,21 @@ const WebsiteCarousel = () => {
   // Handle iframe loading
   const handleIframeLoad = () => {
     setIsLoading(false);
+    logger.debug('WebsiteCarousel', 'Main iframe loaded successfully', {
+      currentIndex,
+      websiteTitle: websites[currentIndex].title,
+      websiteUrl: websites[currentIndex].url
+    });
   };
 
   const handleIframeError = () => {
     setIsLoading(false);
+    logger.error('WebsiteCarousel', 'Main iframe failed to load', undefined, {
+      currentIndex,
+      websiteTitle: websites[currentIndex].title,
+      websiteUrl: websites[currentIndex].url,
+      errorType: 'main-iframe-error'
+    });
   };
 
   // Reset loading when index changes, but check if preloaded
