@@ -1,6 +1,5 @@
-import { useState, useRef, useCallback, useEffect } from "react";
-import type { WheelEvent } from "react";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -9,24 +8,6 @@ import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 export default function TemplateShowcase() {
   const [organizationIndex, setOrganizationIndex] = useState(0);
   const [businessIndex, setBusinessIndex] = useState(0);
-  
-  // Motion values for smooth animated sliding
-  const organizationX = useMotionValue(0);
-  const businessX = useMotionValue(0);
-  
-  // Initialize motion values with correct starting positions
-  useEffect(() => {
-    organizationX.set(0);
-    businessX.set(0);
-  }, [organizationX, businessX]);
-  
-  // Refs for gesture tracking
-  const orgScrollTimeout = useRef<NodeJS.Timeout>();
-  const busScrollTimeout = useRef<NodeJS.Timeout>();
-  const orgVelocity = useRef(0);
-  const busVelocity = useRef(0);
-  const orgLastScrollTime = useRef(0);
-  const busLastScrollTime = useRef(0);
 
 
 
@@ -61,112 +42,33 @@ export default function TemplateShowcase() {
     }
   ];
 
-  // Advanced slide management with momentum and smooth snapping
-  const animateToSlide = useCallback((index: number, type: 'organization' | 'business') => {
-    const motionValue = type === 'organization' ? organizationX : businessX;
-    const websites = type === 'organization' ? organizationWebsites : businessWebsites;
-    const targetX = -index * (100 / websites.length);
-    
-    animate(motionValue, targetX, {
-      type: "spring",
-      stiffness: 400,
-      damping: 40,
-      mass: 1,
-      velocity: 0
-    });
-    
-    if (type === 'organization') {
-      setOrganizationIndex(index);
-    } else {
-      setBusinessIndex(index);
-    }
-  }, [organizationX, businessX]);
+  const nextOrganization = () => {
+    setOrganizationIndex(prev => prev === organizationWebsites.length - 1 ? 0 : prev + 1);
+  };
 
-  const nextOrganization = useCallback(() => {
-    const nextIndex = (organizationIndex + 1) % organizationWebsites.length;
-    animateToSlide(nextIndex, 'organization');
-  }, [organizationIndex, animateToSlide]);
+  const prevOrganization = () => {
+    setOrganizationIndex(prev => prev === 0 ? organizationWebsites.length - 1 : prev - 1);
+  };
 
-  const prevOrganization = useCallback(() => {
-    const prevIndex = (organizationIndex - 1 + organizationWebsites.length) % organizationWebsites.length;
-    animateToSlide(prevIndex, 'organization');
-  }, [organizationIndex, animateToSlide]);
+  const nextBusiness = () => {
+    setBusinessIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
+  };
 
-  const nextBusiness = useCallback(() => {
-    const nextIndex = (businessIndex + 1) % businessWebsites.length;
-    animateToSlide(nextIndex, 'business');
-  }, [businessIndex, animateToSlide]);
+  const prevBusiness = () => {
+    setBusinessIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+  };
 
-  const prevBusiness = useCallback(() => {
-    const prevIndex = (businessIndex - 1 + businessWebsites.length) % businessWebsites.length;
-    animateToSlide(prevIndex, 'business');
-  }, [businessIndex, animateToSlide]);
-
-  // Advanced gesture handling with momentum and smooth scrolling
-  const handleAdvancedScroll = useCallback((e: WheelEvent, type: 'organization' | 'business') => {
-    e.preventDefault();
-    
-    const isOrganization = type === 'organization';
-    const currentTime = Date.now();
-    const deltaX = e.deltaX;
-    const motionValue = isOrganization ? organizationX : businessX;
-    const websites = isOrganization ? organizationWebsites : businessWebsites;
-    const currentIndex = isOrganization ? organizationIndex : businessIndex;
-    const velocity = isOrganization ? orgVelocity : busVelocity;
-    const lastScrollTime = isOrganization ? orgLastScrollTime : busLastScrollTime;
-    const scrollTimeout = isOrganization ? orgScrollTimeout : busScrollTimeout;
-    
-    // Calculate velocity for momentum
-    const timeDelta = currentTime - lastScrollTime.current;
-    if (timeDelta > 0) {
-      velocity.current = deltaX / timeDelta;
-    }
-    lastScrollTime.current = currentTime;
-    
-    // Clear existing timeout
-    if (scrollTimeout.current) {
-      clearTimeout(scrollTimeout.current);
-    }
-    
-    // Immediate responsive movement
-    const currentX = motionValue.get();
-    const sensitivity = Math.abs(deltaX) > 50 ? 0.8 : 0.4; // More sensitive for bigger gestures
-    const newX = currentX - (deltaX * sensitivity);
-    
-    // Apply immediate movement without snapping
-    motionValue.set(newX);
-    
-    // Momentum-based settling with smart snapping
-    scrollTimeout.current = setTimeout(() => {
-      const slideWidth = 100 / websites.length;
-      const currentPosition = -motionValue.get() / slideWidth;
-      
-      // Determine target slide based on position and velocity
-      let targetSlide: number;
-      const velocityThreshold = 0.1;
-      
-      if (Math.abs(velocity.current) > velocityThreshold) {
-        // High velocity - move in velocity direction
-        if (velocity.current > 0) {
-          targetSlide = Math.min(Math.ceil(currentPosition), websites.length - 1);
-        } else {
-          targetSlide = Math.max(Math.floor(currentPosition), 0);
-        }
+  const handleWheel = (e: React.WheelEvent, type: 'organization' | 'business') => {
+    // Simple horizontal scroll detection
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      if (e.deltaX > 0) {
+        type === 'organization' ? nextOrganization() : nextBusiness();
       } else {
-        // Low velocity - snap to nearest
-        targetSlide = Math.round(currentPosition);
+        type === 'organization' ? prevOrganization() : prevBusiness();
       }
-      
-      // Clamp to valid range
-      targetSlide = Math.max(0, Math.min(targetSlide, websites.length - 1));
-      
-      // Animate to final position
-      animateToSlide(targetSlide, type);
-      
-      // Reset velocity
-      velocity.current = 0;
-    }, 100); // Short delay for responsive feel
-  }, [organizationX, businessX, organizationIndex, businessIndex, animateToSlide]);
+    }
+  };
 
   return (
     <section id="templates" className="py-20 bg-ds-white">
@@ -211,46 +113,26 @@ export default function TemplateShowcase() {
                 <Card className="rounded-lg overflow-hidden shadow-xl">
                   <CardContent className="p-0">
                     <div 
-                      className="relative overflow-hidden" 
+                      className="relative" 
                       style={{ height: "500px" }}
-                      onWheel={(e) => handleAdvancedScroll(e, 'organization')}
+                      onWheel={(e) => handleWheel(e, 'organization')}
                     >
-                      {/* Sliding container with all iframes */}
-                      <motion.div 
-                        className="flex"
-                        style={{ 
-                          width: `${organizationWebsites.length * 100}%`,
-                          x: organizationX
-                        }}
-                      >
-                        {organizationWebsites.map((website, index) => (
-                          <div 
-                            key={index}
-                            className="relative"
-                            style={{ width: `${100 / organizationWebsites.length}%` }}
-                          >
-                            <iframe 
-                              src={website.url}
-                              className="w-full h-full border-0"
-                              title={website.title}
-                              loading="eager"
-                              style={{ height: "500px" }}
-                            />
-                            
-                            {/* Click overlay to visit site - only on current slide */}
-                            {index === organizationIndex && (
-                              <div 
-                                className="absolute inset-0 bg-transparent cursor-pointer" 
-                                onClick={() => window.open(website.url, '_blank')}
-                                title="Click to visit site"
-                              />
-                            )}
-                          </div>
-                        ))}
-                      </motion.div>
+                      <iframe 
+                        src={organizationWebsites[organizationIndex].url}
+                        className="w-full h-full border-0"
+                        title={organizationWebsites[organizationIndex].title}
+                        loading="eager"
+                      />
+                      
+                      {/* Click overlay to visit site */}
+                      <div 
+                        className="absolute inset-0 bg-transparent cursor-pointer" 
+                        onClick={() => window.open(organizationWebsites[organizationIndex].url, '_blank')}
+                        title="Click to visit site"
+                      />
                       
                       {/* Visit button */}
-                      <div className="absolute top-4 right-4 z-10">
+                      <div className="absolute top-4 right-4">
                         <Button
                           onClick={() => window.open(organizationWebsites[organizationIndex].url, '_blank')}
                           className="bg-ds-azure text-white hover:bg-ds-azure/90 shadow-lg"
@@ -262,7 +144,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Left arrow */}
-                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
+                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
                         <Button
                           onClick={prevOrganization}
                           variant="ghost"
@@ -274,7 +156,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Right arrow */}
-                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10">
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                         <Button
                           onClick={nextOrganization}
                           variant="ghost"
@@ -286,11 +168,11 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-10">
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
                         {organizationWebsites.map((_, index) => (
                           <button
                             key={index}
-                            onClick={() => animateToSlide(index, 'organization')}
+                            onClick={() => setOrganizationIndex(index)}
                             className={`w-2 h-2 rounded-full transition-colors ${
                               index === organizationIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
@@ -306,46 +188,26 @@ export default function TemplateShowcase() {
                 <Card className="rounded-lg overflow-hidden shadow-xl">
                   <CardContent className="p-0">
                     <div 
-                      className="relative overflow-hidden" 
+                      className="relative" 
                       style={{ height: "500px" }}
-                      onWheel={(e) => handleAdvancedScroll(e, 'business')}
+                      onWheel={(e) => handleWheel(e, 'business')}
                     >
-                      {/* Sliding container with all iframes */}
-                      <motion.div 
-                        className="flex"
-                        style={{ 
-                          width: `${businessWebsites.length * 100}%`,
-                          x: businessX
-                        }}
-                      >
-                        {businessWebsites.map((website, index) => (
-                          <div 
-                            key={index}
-                            className="relative"
-                            style={{ width: `${100 / businessWebsites.length}%` }}
-                          >
-                            <iframe 
-                              src={website.url}
-                              className="w-full h-full border-0"
-                              title={website.title}
-                              loading="eager"
-                              style={{ height: "500px" }}
-                            />
-                            
-                            {/* Click overlay to visit site - only on current slide */}
-                            {index === businessIndex && (
-                              <div 
-                                className="absolute inset-0 bg-transparent cursor-pointer" 
-                                onClick={() => window.open(website.url, '_blank')}
-                                title="Click to visit site"
-                              />
-                            )}
-                          </div>
-                        ))}
-                      </motion.div>
+                      <iframe 
+                        src={businessWebsites[businessIndex].url}
+                        className="w-full h-full border-0"
+                        title={businessWebsites[businessIndex].title}
+                        loading="eager"
+                      />
+                      
+                      {/* Click overlay to visit site */}
+                      <div 
+                        className="absolute inset-0 bg-transparent cursor-pointer" 
+                        onClick={() => window.open(businessWebsites[businessIndex].url, '_blank')}
+                        title="Click to visit site"
+                      />
                       
                       {/* Visit button */}
-                      <div className="absolute top-4 right-4 z-10">
+                      <div className="absolute top-4 right-4">
                         <Button
                           onClick={() => window.open(businessWebsites[businessIndex].url, '_blank')}
                           className="bg-ds-azure text-white hover:bg-ds-azure/90 shadow-lg"
@@ -357,7 +219,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Left arrow */}
-                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
+                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
                         <Button
                           onClick={prevBusiness}
                           variant="ghost"
@@ -369,7 +231,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Right arrow */}
-                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10">
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                         <Button
                           onClick={nextBusiness}
                           variant="ghost"
@@ -381,11 +243,11 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-10">
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
                         {businessWebsites.map((_, index) => (
                           <button
                             key={index}
-                            onClick={() => animateToSlide(index, 'business')}
+                            onClick={() => setBusinessIndex(index)}
                             className={`w-2 h-2 rounded-full transition-colors ${
                               index === businessIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
