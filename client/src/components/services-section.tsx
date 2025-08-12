@@ -119,7 +119,7 @@ export default function ServicesSection() {
           viewport={{ once: true }}
           data-testid="card-enhancements"
         >
-          <h3 className="text-2xl font-bold text-ds-night text-center mb-8">Available Enhancements</h3>
+          <h3 className="text-2xl font-bold text-ds-night text-center mb-8">Additional Services</h3>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">
               <Palette className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
