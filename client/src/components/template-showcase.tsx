@@ -10,8 +10,6 @@ export default function TemplateShowcase() {
   const [businessIndex, setBusinessIndex] = useState(0);
   const [activeTab, setActiveTab] = useState("organizations");
 
-
-
   const organizationWebsites = [
     {
       url: "https://cute-flan-2a4d7b.netlify.app/",
@@ -24,9 +22,9 @@ export default function TemplateShowcase() {
       description: "Elegant spiritual community design"
     },
     {
-      url: "https://cute-flan-2a4d7b.netlify.app/",
-      title: "Simple Church",
-      description: "Minimalist approach focusing on community and worship"
+      url: "https://demo-nonprofit.netlify.app/",
+      title: "Community Center",
+      description: "Welcoming space for community organizations"
     }
   ];
 
@@ -108,12 +106,14 @@ export default function TemplateShowcase() {
               <TabsTrigger 
                 value="organizations" 
                 className="flex-1 py-3 sm:py-4 px-4 sm:px-6 text-center font-semibold text-base sm:text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
+                data-testid="tab-organizations"
               >
                 Organizations
               </TabsTrigger>
               <TabsTrigger 
                 value="businesses" 
                 className="flex-1 py-3 sm:py-4 px-4 sm:px-6 text-center font-semibold text-base sm:text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
+                data-testid="tab-businesses"
               >
                 Businesses
               </TabsTrigger>
@@ -131,7 +131,7 @@ export default function TemplateShowcase() {
                       {/* Render all organization iframes, but only show the current one */}
                       {organizationWebsites.map((website, index) => (
                         <iframe 
-                          key={website.url}
+                          key={`org-${index}-${website.title}`}
                           src={website.url}
                           className={`absolute inset-0 w-full h-full border-0 transition-opacity duration-300 ${
                             index === organizationIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
@@ -227,7 +227,7 @@ export default function TemplateShowcase() {
                       {/* Render all business iframes, but only show the current one */}
                       {businessWebsites.map((website, index) => (
                         <iframe 
-                          key={website.url}
+                          key={`biz-${index}-${website.title}`}
                           src={website.url}
                           className={`absolute inset-0 w-full h-full border-0 transition-opacity duration-300 ${
                             index === businessIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
