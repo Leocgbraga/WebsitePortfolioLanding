@@ -24,7 +24,7 @@ export default function TemplateShowcase() {
       description: "Elegant spiritual community design"
     },
     {
-      url: "https://simple-church-template.netlify.app/",
+      url: "https://cute-flan-2a4d7b.netlify.app/",
       title: "Simple Church",
       description: "Minimalist approach focusing on community and worship"
     }
