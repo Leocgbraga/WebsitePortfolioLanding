@@ -114,7 +114,11 @@ const WebsiteCarousel = () => {
 
 
           {/* Iframe Container with Navigation Arrows */}
-          <div className="relative bg-gray-50" style={{ height: '600px' }} data-testid="carousel-iframe-container">
+          <div 
+            className="relative bg-gray-50" 
+            style={{ height: '600px', overflow: 'hidden' }} 
+            data-testid="carousel-iframe-container"
+          >
             <AnimatePresence mode="wait">
               {isLoading && (
                 <motion.div 
@@ -140,9 +144,15 @@ const WebsiteCarousel = () => {
               className="w-full h-full border-none pointer-events-none"
               onLoad={handleIframeLoad}
               onError={handleIframeError}
-              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              sandbox="allow-scripts allow-same-origin"
               data-testid="website-iframe"
-              style={{ overflow: 'hidden' }}
+              style={{ 
+                overflow: 'hidden',
+                pointerEvents: 'none',
+                userSelect: 'none',
+                touchAction: 'none'
+              }}
+              scrolling="no"
             />
 
             {/* Navigation Arrows - positioned within iframe container */}
