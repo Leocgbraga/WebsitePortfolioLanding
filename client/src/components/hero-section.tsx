@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 export default function HeroSection() {
   const [scrollY, setScrollY] = useState(0);
@@ -97,6 +98,33 @@ export default function HeroSection() {
             Our Services
           </Button>
         </motion.div>
+      </motion.div>
+
+      {/* Scroll Indicator */}
+      <motion.div 
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 1.2 }}
+        style={{ opacity: opacity * 0.8 }}
+      >
+        <button
+          onClick={() => scrollToSection("templates")}
+          className="flex flex-col items-center space-y-2 group cursor-pointer"
+          data-testid="button-scroll-indicator"
+          aria-label="Scroll to next section"
+        >
+          <span className="text-ds-night/60 text-sm font-medium group-hover:text-ds-azure transition-colors duration-300">
+            Scroll to explore
+          </span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-lg group-hover:bg-ds-azure/10 group-hover:shadow-xl transition-all duration-300"
+          >
+            <ChevronDown className="w-6 h-6 text-ds-azure group-hover:text-ds-azure/80" />
+          </motion.div>
+        </button>
       </motion.div>
     </section>
   );
