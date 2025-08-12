@@ -31,7 +31,7 @@ export default function TeamSection() {
                   <User className="w-16 h-16 text-ds-azure" />
                 </div>
                 <h3 className="text-2xl font-bold text-ds-night mb-2" data-testid="text-team-louis-name">Louis</h3>
-                <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-louis-title">Co-Founder & Lead Developer</p>
+                <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-louis-title">Lead Developer</p>
                 <p className="text-ds-night/70 leading-relaxed" data-testid="text-team-louis-bio">
                   With years of experience in web development, Louis specializes in creating elegant websites 
                   and bringing complex ideas to life. He's passionate about clean code, user experience, 
@@ -54,7 +54,7 @@ export default function TeamSection() {
                   <User className="w-16 h-16 text-ds-azure" />
                 </div>
                 <h3 className="text-2xl font-bold text-ds-night mb-2" data-testid="text-team-leonardo-name">Leonardo</h3>
-                <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-leonardo-title">Co-Founder & Creative Director</p>
+                <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-leonardo-title">Creative Director</p>
                 <p className="text-ds-night/70 leading-relaxed" data-testid="text-team-leonardo-bio">
                   Leonardo brings a unique blend of technical expertise and creative vision to every project. 
                   With a background in design and frontend development, he ensures that every solution is 
