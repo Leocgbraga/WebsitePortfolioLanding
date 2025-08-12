@@ -30,25 +30,36 @@ export default function HeroSection() {
     <motion.section 
       id="hero" 
       className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient"
+      style={{
+        willChange: 'transform, opacity',
+        transform: 'translateZ(0)' // Force hardware acceleration
+      }}
       animate={{
         opacity: hasScrolled ? 0 : 1,
-        scale: hasScrolled ? 0.95 : 1,
-        y: hasScrolled ? -100 : 0,
+        scale: hasScrolled ? 0.96 : 1,
+        y: hasScrolled ? -80 : 0,
       }}
       transition={{
-        duration: 1.2,
-        ease: [0.25, 0.46, 0.45, 0.94]
+        duration: 0.8,
+        ease: [0.32, 0.72, 0, 1], // More fluid easing curve
+        opacity: { duration: 0.6 },
+        scale: { duration: 0.8 },
+        y: { duration: 0.8 }
       }}
     >
       {/* Animated Background */}
       <motion.div 
         className="absolute inset-0 z-0"
+        style={{
+          willChange: 'opacity',
+          transform: 'translateZ(0)'
+        }}
         animate={{
           opacity: hasScrolled ? 0 : 0.3,
         }}
         transition={{
-          duration: 1.0,
-          ease: "easeOut"
+          duration: 0.7,
+          ease: [0.32, 0.72, 0, 1]
         }}
       >
         <div className="absolute inset-0">
@@ -60,14 +71,18 @@ export default function HeroSection() {
       
       <motion.div 
         className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
+        style={{
+          willChange: 'transform, opacity',
+          transform: 'translateZ(0)'
+        }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ 
           opacity: hasScrolled ? 0 : 1, 
-          y: hasScrolled ? -50 : 0 
+          y: hasScrolled ? -40 : 0 
         }}
         transition={{ 
-          duration: hasScrolled ? 1.0 : 0.8, 
-          ease: hasScrolled ? "easeOut" : "easeOut",
+          duration: hasScrolled ? 0.7 : 0.8, 
+          ease: [0.32, 0.72, 0, 1],
           delay: hasScrolled ? 0 : 0
         }}
       >

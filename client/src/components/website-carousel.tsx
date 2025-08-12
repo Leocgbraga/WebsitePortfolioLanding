@@ -211,13 +211,28 @@ const WebsiteCarousel = () => {
                   overflow: 'hidden',
                   pointerEvents: 'none',
                   userSelect: 'none',
-                  touchAction: 'none'
+                  touchAction: 'none',
+                  willChange: 'opacity',
+                  transform: 'translateZ(0)' // Force hardware acceleration
                 }}
                 scrolling="no"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ 
+                  opacity: 1, 
+                  scale: 1,
+                  transition: {
+                    opacity: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+                    scale: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
+                  }
+                }}
+                exit={{ 
+                  opacity: 0, 
+                  scale: 0.98,
+                  transition: {
+                    opacity: { duration: 0.3, ease: [0.76, 0, 0.24, 1] },
+                    scale: { duration: 0.3, ease: [0.76, 0, 0.24, 1] }
+                  }
+                }}
               />
             </AnimatePresence>
 
