@@ -10,6 +10,12 @@ export default function TemplateShowcase() {
   const [businessIndex, setBusinessIndex] = useState(0);
   const [activeTab, setActiveTab] = useState("organizations");
 
+  // Debug function to log tab changes
+  const handleTabChange = (value: string) => {
+    console.log("Tab changing to:", value);
+    setActiveTab(value);
+  };
+
   const organizationWebsites = [
     {
       url: "https://cute-flan-2a4d7b.netlify.app/",
@@ -101,7 +107,7 @@ export default function TemplateShowcase() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="bg-white rounded-lg sm:rounded-2xl shadow-xl overflow-hidden">
+          <Tabs value={activeTab} onValueChange={handleTabChange} className="bg-white rounded-lg sm:rounded-2xl shadow-xl overflow-hidden">
             <TabsList className="w-full h-auto p-0 bg-transparent border-b border-gray-200 rounded-none">
               <TabsTrigger 
                 value="organizations" 
@@ -224,6 +230,11 @@ export default function TemplateShowcase() {
                       style={{ height: "600px" }}
                       onWheel={(e) => handleWheel(e, 'business')}
                     >
+                      {/* Debug info */}
+                      <div className="absolute top-2 left-2 z-50 bg-red-500 text-white p-2 rounded text-xs">
+                        Business Tab Active: {activeTab === "businesses" ? "YES" : "NO"} | Index: {businessIndex}
+                      </div>
+                      
                       {/* Render all business iframes, but only show the current one */}
                       {businessWebsites.map((website, index) => (
                         <iframe 
