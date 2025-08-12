@@ -98,11 +98,11 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <Button
-            onClick={() => scrollToSection("portfolio")}
+            onClick={() => scrollToSection("past-work")}
             className="w-full sm:w-auto bg-ds-azure text-white px-8 sm:px-12 py-4 sm:py-6 rounded-lg sm:rounded-xl font-bold text-lg sm:text-xl hover:bg-ds-azure/90 transition-all duration-300 transform hover:scale-105 sm:hover:scale-110 shadow-xl sm:shadow-2xl hover:shadow-2xl sm:hover:shadow-3xl border-2 sm:border-4 border-ds-azure"
-            data-testid="button-view-portfolio"
+            data-testid="button-view-past-work"
           >
-            View Portfolio
+            View Past Work
           </Button>
           <Button
             onClick={() => scrollToSection("services")}
@@ -130,7 +130,7 @@ export default function HeroSection() {
         }}
       >
         <button
-          onClick={() => scrollToSection("portfolio")}
+          onClick={() => scrollToSection("past-work")}
           className="flex flex-col items-center space-y-2 group cursor-pointer"
           data-testid="button-scroll-indicator"
           aria-label="Scroll to next section"
