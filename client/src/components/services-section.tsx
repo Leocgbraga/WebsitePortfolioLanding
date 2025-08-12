@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, Sparkles, Palette, MapPin } from "lucide-react";
+import { Check, Plus, Sparkles, Palette, MapPin } from "lucide-react";
 
 export default function ServicesSection() {
   const scrollToSection = (sectionId: string) => {
@@ -85,7 +85,7 @@ export default function ServicesSection() {
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Everything in our refresh package +
+                  Everything in our refresh package
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
@@ -96,7 +96,7 @@ export default function ServicesSection() {
                   Content consulting
                 </li>
                 <li className="flex items-center text-ds-night/80">
-                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  <Plus className="text-ds-azure mr-3 w-5 h-5" />
                   And much more!
                 </li>
               </ul>
