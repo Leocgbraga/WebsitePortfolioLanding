@@ -210,14 +210,14 @@ export default function TemplateShowcase() {
                 className="flex-1 py-4 px-6 text-center font-semibold text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-ds-azure"
                 data-testid="tab-church"
               >
-                Business
+                Organizations
               </TabsTrigger>
               <TabsTrigger 
                 value="business" 
                 className="flex-1 py-4 px-6 text-center font-semibold text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-ds-azure"
                 data-testid="tab-business"
               >
-                Professional Services
+                Businesses
               </TabsTrigger>
             </TabsList>
             
