@@ -1,0 +1,121 @@
+Create a clean, simple, and professional single-page landing site for Daedastream. This is an updated version incorporating our official brand palette and a new section for our service packages. The goals remain: clearly state who we are, showcase our template work, detail our offerings, introduce our team, and provide a clear path to a free consultation.
+
+1. Overall Aesthetic & Design Philosophy
+
+Core Philosophy: Modern Tech Minimalist. The design must be incredibly clean, structured, and trustworthy, reflecting the precision and creativity of our studio.
+
+Official Brand Palette:
+
+Background (White): #FFFFFF - Used for the main page background to keep things bright and airy.
+
+Section Background (Lavender): #D8E6FF - Use this very light, pale blue as a subtle background color for specific sections (like the new "Our Services" and "Team" sections) to create visual separation and a sophisticated feel.
+
+Text (Night): #0A0A0A - Use this deep, near-black for all body copy and most headlines for crisp, high contrast.
+
+Accent (Azure): #2D80FF - This is the primary action color. Use it for all buttons, links, icons, and interactive highlights.
+
+Typography: Use a single, versatile font family for consistency.
+
+Font: Inter.
+
+Headings: Inter Bold.
+
+Body Text: Inter Regular.
+
+Animation & Motion: Motion must be minimal, fast, and professional. A subtle, quick fade-in for sections on scroll, and simple color transitions on interactive elements.
+
+2. Landing Page Structure & Content Flow
+
+(Section 1: Hero)
+
+Layout: Centered text, full viewport height.
+
+Background: A subtle, slow-moving abstract background animation using the Azure and Lavender colors, perhaps as soft geometric lines or a gentle gradient flow.
+
+Headline 1 (Large, in Night color): Digital development studio based in San Diego, California.
+
+Headline 2 (Slightly smaller): End-to-end custom software solutions by Daedastream.
+
+Buttons: Two buttons side-by-side.
+
+A solid Azure blue button: View Our Work (links to Templates section).
+
+A ghost-style (outline) button: Our Services (links to Pricing section).
+
+(Section 2: Template Showcase)
+
+Headline: Template Showcase
+
+Layout: A clean, tabbed interface with the active tab indicator using the Azure blue.
+
+Tabs: Tab 1: Serene & Cinematic, Tab 2: Elegant & Simple
+
+Content: Each tab reveals a large, clean <iframe> of the corresponding website template.
+
+(Section 3: About Us)
+
+Headline: Our Strength is Collaboration
+
+Layout: A simple two-column layout on the standard white background.
+
+Left Column: The introductory paragraph: "Daedastream was started by..."
+
+Right Column: The name origin story: "Daeda" comes from the mythical inventor...
+
+(Section 4: Our Services & Pricing) - NEW SECTION
+
+Layout: This section should have the light Lavender (#D8E6FF) background to make it stand out.
+
+Headline: Our Packages
+
+Sub-headline: Clear pricing for foundational web services.
+
+Pricing Cards: Two professional-looking pricing cards side-by-side.
+
+Card 1: Website Refresh
+
+Title: Website Refresh
+
+Price: Starting at $1,000
+
+Description: Perfect for modernizing your existing site with a new design using your current content.
+
+Card 2: Complete Overhaul
+
+Title: Complete Overhaul
+
+Price: Starting at $2,000
+
+Description: A full redesign complete with professionally crafted content to tell your unique story.
+
+Add-ons Section: Below the cards, a small section with a headline: Available Enhancements
+
+Content: Use a simple list with checkmark icons (in Azure blue):
+
+✓ SEO Enhancement
+
+✓ Logo & General Graphic Design
+
+✓ Google Business Management
+
+Call-to-Action: At the bottom of the section, a centered headline Have a different project in mind? followed by a solid Azure blue button that says Book a Free Consultation.
+
+(Section 5: The Team)
+
+Headline: Our Team
+
+Layout: Two clean, side-by-side profile cards. This section can also use the light Lavender background to visually group it with the services.
+
+Card Content: Headshot, Name, Title, and Bio for Louis and Leonardo.
+
+(Section 6: Contact / Footer)
+
+Layout: A final, simple call-to-action section on the standard white background.
+
+Headline: Let's Build Something Together
+
+Contact Info: A clear, clickable email link in Azure blue: hello@daedastream.com.
+
+Social Links: Small icons for LinkedIn and GitHub that turn Azure blue on hover.
+
+Footer: A single line at the bottom: © 2025 Daedastream. All Rights Reserved. San Diego, CA.
