@@ -14,6 +14,49 @@ export default function TemplateShowcase() {
   const businessRef = useRef<HTMLDivElement>(null);
   const lastScrollTime = useRef(0);
 
+  // Preload all iframes after component mounts
+  useEffect(() => {
+    const preloadContainer = document.createElement('div');
+    preloadContainer.style.position = 'absolute';
+    preloadContainer.style.left = '-9999px';
+    preloadContainer.style.top = '-9999px';
+    preloadContainer.style.width = '1px';
+    preloadContainer.style.height = '1px';
+    preloadContainer.style.overflow = 'hidden';
+    document.body.appendChild(preloadContainer);
+
+    // Preload all church websites
+    churchWebsites.forEach((website, index) => {
+      const iframe = document.createElement('iframe');
+      iframe.src = website.url;
+      iframe.style.width = '100%';
+      iframe.style.height = '500px';
+      iframe.style.border = 'none';
+      iframe.loading = 'eager';
+      iframe.id = `preload-church-${index}`;
+      preloadContainer.appendChild(iframe);
+    });
+
+    // Preload all business websites  
+    businessWebsites.forEach((website, index) => {
+      const iframe = document.createElement('iframe');
+      iframe.src = website.url;
+      iframe.style.width = '100%';
+      iframe.style.height = '500px';
+      iframe.style.border = 'none';
+      iframe.loading = 'eager';
+      iframe.id = `preload-business-${index}`;
+      preloadContainer.appendChild(iframe);
+    });
+
+    // Cleanup function
+    return () => {
+      if (document.body.contains(preloadContainer)) {
+        document.body.removeChild(preloadContainer);
+      }
+    };
+  }, []);
+
   const churchWebsites = [
     {
       url: "https://cute-flan-2a4d7b.netlify.app/",
@@ -195,7 +238,7 @@ export default function TemplateShowcase() {
                           src={churchWebsites[churchCarouselIndex].url}
                           className="w-full h-full border-0 pointer-events-none"
                           title={churchWebsites[churchCarouselIndex].title}
-                          loading="lazy"
+                          loading="eager"
                         />
                         <div className="absolute inset-0 bg-transparent cursor-pointer" 
                              onClick={() => window.open(churchWebsites[churchCarouselIndex].url, '_blank')}
@@ -272,7 +315,7 @@ export default function TemplateShowcase() {
                           src={businessWebsites[businessCarouselIndex].url}
                           className="w-full h-full border-0 pointer-events-none"
                           title={businessWebsites[businessCarouselIndex].title}
-                          loading="lazy"
+                          loading="eager"
                         />
                         <div className="absolute inset-0 bg-transparent cursor-pointer" 
                              onClick={() => window.open(businessWebsites[businessCarouselIndex].url, '_blank')}
