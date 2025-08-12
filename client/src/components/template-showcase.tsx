@@ -289,42 +289,46 @@ export default function TemplateShowcase() {
                           </Button>
                         </div>
                         
-                        {/* Navigation Controls */}
-                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                        {/* Left Navigation Control */}
+                        <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
                           <Button
                             onClick={() => setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1)}
                             variant="ghost"
                             size="sm"
                             disabled={churchWebsites.length <= 1}
                             data-testid="button-carousel-prev-church"
-                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                            className="h-12 w-12 p-0 rounded-full bg-ds-white/95 backdrop-blur-sm border border-gray-100 shadow-sm hover:bg-ds-azure hover:text-white transition-all duration-200"
                           >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-5 h-5" />
                           </Button>
-                          
-                          <div className="flex gap-2">
-                            {churchWebsites.map((_, index) => (
-                              <button
-                                key={index}
-                                onClick={() => setChurchCarouselIndex(index)}
-                                className={`w-2 h-2 rounded-full transition-colors ${
-                                  index === churchCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
-                                }`}
-                                data-testid={`indicator-church-${index}`}
-                              />
-                            ))}
-                          </div>
-                          
+                        </div>
+
+                        {/* Right Navigation Control */}
+                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                           <Button
                             onClick={() => setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1)}
                             variant="ghost"
                             size="sm"
                             disabled={churchWebsites.length <= 1}
                             data-testid="button-carousel-next-church"
-                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                            className="h-12 w-12 p-0 rounded-full bg-ds-white/95 backdrop-blur-sm border border-gray-100 shadow-sm hover:bg-ds-azure hover:text-white transition-all duration-200"
                           >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-5 h-5" />
                           </Button>
+                        </div>
+
+                        {/* Bottom Indicators */}
+                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
+                          {churchWebsites.map((_, index) => (
+                            <button
+                              key={index}
+                              onClick={() => setChurchCarouselIndex(index)}
+                              className={`w-2 h-2 rounded-full transition-colors ${
+                                index === churchCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
+                              }`}
+                              data-testid={`indicator-church-${index}`}
+                            />
+                          ))}
                         </div>
                       </div>
                     </CardContent>
@@ -367,42 +371,46 @@ export default function TemplateShowcase() {
                           </Button>
                         </div>
                         
-                        {/* Navigation Controls */}
-                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                        {/* Left Navigation Control */}
+                        <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
                           <Button
                             onClick={() => setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1)}
                             variant="ghost"
                             size="sm"
                             disabled={businessWebsites.length <= 1}
                             data-testid="button-carousel-prev-business"
-                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                            className="h-12 w-12 p-0 rounded-full bg-ds-white/95 backdrop-blur-sm border border-gray-100 shadow-sm hover:bg-ds-azure hover:text-white transition-all duration-200"
                           >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-5 h-5" />
                           </Button>
-                          
-                          <div className="flex gap-2">
-                            {businessWebsites.map((_, index) => (
-                              <button
-                                key={index}
-                                onClick={() => setBusinessCarouselIndex(index)}
-                                className={`w-2 h-2 rounded-full transition-colors ${
-                                  index === businessCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
-                                }`}
-                                data-testid={`indicator-business-${index}`}
-                              />
-                            ))}
-                          </div>
-                          
+                        </div>
+
+                        {/* Right Navigation Control */}
+                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                           <Button
                             onClick={() => setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1)}
                             variant="ghost"
                             size="sm"
                             disabled={businessWebsites.length <= 1}
                             data-testid="button-carousel-next-business"
-                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                            className="h-12 w-12 p-0 rounded-full bg-ds-white/95 backdrop-blur-sm border border-gray-100 shadow-sm hover:bg-ds-azure hover:text-white transition-all duration-200"
                           >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-5 h-5" />
                           </Button>
+                        </div>
+
+                        {/* Bottom Indicators */}
+                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
+                          {businessWebsites.map((_, index) => (
+                            <button
+                              key={index}
+                              onClick={() => setBusinessCarouselIndex(index)}
+                              className={`w-2 h-2 rounded-full transition-colors ${
+                                index === businessCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
+                              }`}
+                              data-testid={`indicator-business-${index}`}
+                            />
+                          ))}
                         </div>
                       </div>
                     </CardContent>
