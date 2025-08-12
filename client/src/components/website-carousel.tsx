@@ -234,7 +234,7 @@ const WebsiteCarousel = () => {
                 e.stopPropagation();
                 prevSlide();
               }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-sm hover:bg-white/100 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
               aria-label="Previous website"
               data-testid="button-prev-slide"
             >
@@ -246,7 +246,7 @@ const WebsiteCarousel = () => {
                 e.stopPropagation();
                 nextSlide();
               }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-sm hover:bg-white/100 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
               aria-label="Next website"
               data-testid="button-next-slide"
             >
