@@ -22,7 +22,7 @@ export default function TemplateShowcase() {
       description: "Elegant spiritual community design"
     },
     {
-      url: "https://demo-nonprofit.netlify.app/",
+      url: "https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app",
       title: "Community Center",
       description: "Welcoming space for community organizations"
     }
