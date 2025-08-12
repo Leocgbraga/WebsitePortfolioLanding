@@ -9,6 +9,8 @@ export default function TemplateShowcase() {
   const [organizationIndex, setOrganizationIndex] = useState(0);
   const [businessIndex, setBusinessIndex] = useState(0);
 
+
+
   const organizationWebsites = [
     {
       url: "https://cute-flan-2a4d7b.netlify.app/",
