@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, Search, Palette, MapPin } from "lucide-react";
+import { Check, Sparkles, Palette, MapPin } from "lucide-react";
 
 export default function ServicesSection() {
   const scrollToSection = (sectionId: string) => {
@@ -119,11 +119,6 @@ export default function ServicesSection() {
           <h3 className="text-2xl font-bold text-ds-night text-center mb-8">Available Enhancements</h3>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">
-              <Search className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
-              <h4 className="font-semibold text-ds-night mb-2">SEO Enhancement</h4>
-              <p className="text-ds-night/70 text-sm">Boost your search rankings and visibility</p>
-            </div>
-            <div className="text-center">
               <Palette className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
               <h4 className="font-semibold text-ds-night mb-2">Logo & Graphic Design</h4>
               <p className="text-ds-night/70 text-sm">Custom visual identity and branding</p>
@@ -132,6 +127,11 @@ export default function ServicesSection() {
               <MapPin className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
               <h4 className="font-semibold text-ds-night mb-2">Google Business Management</h4>
               <p className="text-ds-night/70 text-sm">Optimize your local business presence</p>
+            </div>
+            <div className="text-center">
+              <Sparkles className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
+              <h4 className="font-semibold text-ds-night mb-2">Much More</h4>
+              <p className="text-ds-night/70 text-sm">Anything you dream of, we can build!</p>
             </div>
           </div>
           
