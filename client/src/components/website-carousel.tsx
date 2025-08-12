@@ -104,7 +104,7 @@ const WebsiteCarousel = () => {
 
         {/* Main Carousel Container */}
         <motion.div 
-          className="bg-white rounded-2xl shadow-2xl overflow-hidden"
+          className="relative bg-white rounded-2xl shadow-2xl overflow-hidden"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -133,7 +133,7 @@ const WebsiteCarousel = () => {
             </a>
           </div>
 
-          {/* Iframe Container */}
+          {/* Iframe Container with Navigation Arrows */}
           <div className="relative bg-gray-50" style={{ height: '600px' }} data-testid="carousel-iframe-container">
             <AnimatePresence mode="wait">
               {isLoading && (
@@ -164,26 +164,26 @@ const WebsiteCarousel = () => {
               data-testid="website-iframe"
               style={{ overflow: 'hidden' }}
             />
+
+            {/* Navigation Arrows - positioned within iframe container */}
+            <button
+              onClick={prevSlide}
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
+              aria-label="Previous website"
+              data-testid="button-prev-slide"
+            >
+              <ChevronLeft size={24} className="text-ds-night" />
+            </button>
+
+            <button
+              onClick={nextSlide}
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
+              aria-label="Next website"
+              data-testid="button-next-slide"
+            >
+              <ChevronRight size={24} className="text-ds-night" />
+            </button>
           </div>
-
-          {/* Navigation Arrows */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-20"
-            aria-label="Previous website"
-            data-testid="button-prev-slide"
-          >
-            <ChevronLeft size={24} className="text-ds-night" />
-          </button>
-
-          <button
-            onClick={nextSlide}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-20"
-            aria-label="Next website"
-            data-testid="button-next-slide"
-          >
-            <ChevronRight size={24} className="text-ds-night" />
-          </button>
         </motion.div>
 
         {/* Dot Indicators */}
