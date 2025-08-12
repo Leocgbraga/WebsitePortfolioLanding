@@ -13,6 +13,8 @@ export default function TemplateShowcase() {
   const churchRef = useRef<HTMLDivElement>(null);
   const businessRef = useRef<HTMLDivElement>(null);
   const lastScrollTime = useRef(0);
+  const wheelDeltaAccumulator = useRef({ church: 0, business: 0 });
+  const wheelTimeout = useRef<{ church?: NodeJS.Timeout, business?: NodeJS.Timeout }>({});
 
   // Preload all iframes after component mounts
   useEffect(() => {
@@ -101,7 +103,7 @@ export default function TemplateShowcase() {
     const touchEnd = e.changedTouches[0].clientX;
     const touchStart = type === 'church' ? churchTouchStart.current : businessTouchStart.current;
     const diff = touchStart - touchEnd;
-    const threshold = 50;
+    const threshold = 30; // Lower threshold for easier swiping
 
     if (Math.abs(diff) > threshold) {
       if (type === 'church') {
@@ -124,57 +126,87 @@ export default function TemplateShowcase() {
     }
   };
 
-  const handleWheel = (e: React.WheelEvent, type: 'church' | 'business') => {
-    const now = Date.now();
-    
-    // Throttle wheel events to prevent too rapid scrolling
-    if (now - lastScrollTime.current < 300) return;
-    lastScrollTime.current = now;
-
-    // Detect horizontal scroll (deltaX) for trackpad gestures
-    const deltaX = e.deltaX;
-    const deltaY = e.deltaY;
-    
-    // Check if it's a horizontal swipe gesture (common on Mac trackpads)
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
-      e.preventDefault();
-      
-      if (type === 'church') {
-        if (deltaX > 0) {
-          // Swipe left - next
-          setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
-        } else {
-          // Swipe right - previous
-          setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
-        }
-      } else {
-        if (deltaX > 0) {
-          // Swipe left - next
-          setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
-        } else {
-          // Swipe right - previous
-          setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+  // Add pointer event handlers for even more responsive trackpad support
+  const handlePointerMove = (e: React.PointerEvent, type: 'church' | 'business') => {
+    // Only handle trackpad/touchpad events
+    if (e.pointerType === 'mouse' && e.pressure === 0) {
+      const movementX = e.movementX;
+      if (Math.abs(movementX) > 2) { // Very sensitive movement detection
+        wheelDeltaAccumulator.current[type] += movementX * 2; // Amplify movement
+        
+        const threshold = 15; // Very low threshold for immediate response
+        const currentAccumulator = Math.abs(wheelDeltaAccumulator.current[type]);
+        
+        if (currentAccumulator >= threshold) {
+          const direction = wheelDeltaAccumulator.current[type] > 0 ? 1 : -1;
+          wheelDeltaAccumulator.current[type] = 0;
+          
+          if (type === 'church') {
+            if (direction > 0) {
+              setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
+            } else {
+              setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
+            }
+          } else {
+            if (direction > 0) {
+              setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
+            } else {
+              setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+            }
+          }
         }
       }
     }
-    // Also support vertical scroll as fallback
-    else if (Math.abs(deltaY) > 10) {
-      e.preventDefault();
+  };
+
+  const handleWheel = (e: React.WheelEvent, type: 'church' | 'business') => {
+    e.preventDefault();
+    
+    // Use deltaX for horizontal gestures, deltaY for vertical
+    const deltaX = e.deltaX;
+    const deltaY = e.deltaY;
+    
+    // Determine primary scroll direction and magnitude
+    const isHorizontal = Math.abs(deltaX) > Math.abs(deltaY);
+    const delta = isHorizontal ? deltaX : deltaY;
+    
+    // Accumulate delta values for smoother gesture detection
+    wheelDeltaAccumulator.current[type] += delta;
+    
+    // Clear any existing timeout
+    if (wheelTimeout.current[type]) {
+      clearTimeout(wheelTimeout.current[type]);
+    }
+    
+    // Set new timeout to reset accumulator
+    wheelTimeout.current[type] = setTimeout(() => {
+      wheelDeltaAccumulator.current[type] = 0;
+    }, 150);
+    
+    // Trigger navigation when accumulator reaches threshold
+    const threshold = 30; // Much lower threshold for responsiveness
+    const currentAccumulator = Math.abs(wheelDeltaAccumulator.current[type]);
+    
+    if (currentAccumulator >= threshold) {
+      const direction = wheelDeltaAccumulator.current[type] > 0 ? 1 : -1;
+      
+      // Reset accumulator after triggering
+      wheelDeltaAccumulator.current[type] = 0;
       
       if (type === 'church') {
-        if (deltaY > 0) {
-          // Scroll down - next
+        if (direction > 0) {
+          // Next
           setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
         } else {
-          // Scroll up - previous
+          // Previous
           setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
         }
       } else {
-        if (deltaY > 0) {
-          // Scroll down - next
+        if (direction > 0) {
+          // Next
           setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
         } else {
-          // Scroll up - previous
+          // Previous
           setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
         }
       }
@@ -228,11 +260,12 @@ export default function TemplateShowcase() {
                     <CardContent className="p-0">
                       <div 
                         ref={churchRef}
-                        className="relative" 
-                        style={{ height: "500px" }}
+                        className="relative cursor-grab active:cursor-grabbing" 
+                        style={{ height: "500px", touchAction: "pan-y" }}
                         onTouchStart={(e) => handleTouchStart(e, 'church')}
                         onTouchEnd={(e) => handleTouchEnd(e, 'church')}
                         onWheel={(e) => handleWheel(e, 'church')}
+                        onPointerMove={(e) => handlePointerMove(e, 'church')}
                       >
                         <iframe 
                           src={churchWebsites[churchCarouselIndex].url}
@@ -305,11 +338,12 @@ export default function TemplateShowcase() {
                     <CardContent className="p-0">
                       <div 
                         ref={businessRef}
-                        className="relative" 
-                        style={{ height: "500px" }}
+                        className="relative cursor-grab active:cursor-grabbing" 
+                        style={{ height: "500px", touchAction: "pan-y" }}
                         onTouchStart={(e) => handleTouchStart(e, 'business')}
                         onTouchEnd={(e) => handleTouchEnd(e, 'business')}
                         onWheel={(e) => handleWheel(e, 'business')}
+                        onPointerMove={(e) => handlePointerMove(e, 'business')}
                       >
                         <iframe 
                           src={businessWebsites[businessCarouselIndex].url}
