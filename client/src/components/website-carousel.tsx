@@ -191,23 +191,29 @@ const WebsiteCarousel = () => {
               )}
             </AnimatePresence>
             
-            <iframe
-              key={currentIndex}
-              src={websites[currentIndex].url}
-              title={websites[currentIndex].title}
-              className="w-full h-full border-none pointer-events-none"
-              onLoad={handleIframeLoad}
-              onError={handleIframeError}
-              sandbox="allow-scripts allow-same-origin"
-              data-testid="website-iframe"
-              style={{ 
-                overflow: 'hidden',
-                pointerEvents: 'none',
-                userSelect: 'none',
-                touchAction: 'none'
-              }}
-              scrolling="no"
-            />
+            <AnimatePresence mode="wait">
+              <motion.iframe
+                key={currentIndex}
+                src={websites[currentIndex].url}
+                title={websites[currentIndex].title}
+                className="w-full h-full border-none pointer-events-none"
+                onLoad={handleIframeLoad}
+                onError={handleIframeError}
+                sandbox="allow-scripts allow-same-origin"
+                data-testid="website-iframe"
+                style={{ 
+                  overflow: 'hidden',
+                  pointerEvents: 'none',
+                  userSelect: 'none',
+                  touchAction: 'none'
+                }}
+                scrolling="no"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
+              />
+            </AnimatePresence>
 
             {/* View Live Button - Top Right Corner */}
             <button
