@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef, useCallback, useEffect } from "react";
+import type { WheelEvent } from "react";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,24 @@ import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 export default function TemplateShowcase() {
   const [organizationIndex, setOrganizationIndex] = useState(0);
   const [businessIndex, setBusinessIndex] = useState(0);
+  
+  // Motion values for smooth animated sliding
+  const organizationX = useMotionValue(0);
+  const businessX = useMotionValue(0);
+  
+  // Initialize motion values with correct starting positions
+  useEffect(() => {
+    organizationX.set(0);
+    businessX.set(0);
+  }, [organizationX, businessX]);
+  
+  // Refs for gesture tracking
+  const orgScrollTimeout = useRef<NodeJS.Timeout>();
+  const busScrollTimeout = useRef<NodeJS.Timeout>();
+  const orgVelocity = useRef(0);
+  const busVelocity = useRef(0);
+  const orgLastScrollTime = useRef(0);
+  const busLastScrollTime = useRef(0);
 
 
 
@@ -42,33 +61,112 @@ export default function TemplateShowcase() {
     }
   ];
 
-  const nextOrganization = () => {
-    setOrganizationIndex(prev => prev === organizationWebsites.length - 1 ? 0 : prev + 1);
-  };
-
-  const prevOrganization = () => {
-    setOrganizationIndex(prev => prev === 0 ? organizationWebsites.length - 1 : prev - 1);
-  };
-
-  const nextBusiness = () => {
-    setBusinessIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
-  };
-
-  const prevBusiness = () => {
-    setBusinessIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
-  };
-
-  const handleWheel = (e: React.WheelEvent, type: 'organization' | 'business') => {
-    // Simple horizontal scroll detection
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-      e.preventDefault();
-      if (e.deltaX > 0) {
-        type === 'organization' ? nextOrganization() : nextBusiness();
-      } else {
-        type === 'organization' ? prevOrganization() : prevBusiness();
-      }
+  // Advanced slide management with momentum and smooth snapping
+  const animateToSlide = useCallback((index: number, type: 'organization' | 'business') => {
+    const motionValue = type === 'organization' ? organizationX : businessX;
+    const websites = type === 'organization' ? organizationWebsites : businessWebsites;
+    const targetX = -index * (100 / websites.length);
+    
+    animate(motionValue, targetX, {
+      type: "spring",
+      stiffness: 400,
+      damping: 40,
+      mass: 1,
+      velocity: 0
+    });
+    
+    if (type === 'organization') {
+      setOrganizationIndex(index);
+    } else {
+      setBusinessIndex(index);
     }
-  };
+  }, [organizationX, businessX]);
+
+  const nextOrganization = useCallback(() => {
+    const nextIndex = (organizationIndex + 1) % organizationWebsites.length;
+    animateToSlide(nextIndex, 'organization');
+  }, [organizationIndex, animateToSlide]);
+
+  const prevOrganization = useCallback(() => {
+    const prevIndex = (organizationIndex - 1 + organizationWebsites.length) % organizationWebsites.length;
+    animateToSlide(prevIndex, 'organization');
+  }, [organizationIndex, animateToSlide]);
+
+  const nextBusiness = useCallback(() => {
+    const nextIndex = (businessIndex + 1) % businessWebsites.length;
+    animateToSlide(nextIndex, 'business');
+  }, [businessIndex, animateToSlide]);
+
+  const prevBusiness = useCallback(() => {
+    const prevIndex = (businessIndex - 1 + businessWebsites.length) % businessWebsites.length;
+    animateToSlide(prevIndex, 'business');
+  }, [businessIndex, animateToSlide]);
+
+  // Advanced gesture handling with momentum and smooth scrolling
+  const handleAdvancedScroll = useCallback((e: WheelEvent, type: 'organization' | 'business') => {
+    e.preventDefault();
+    
+    const isOrganization = type === 'organization';
+    const currentTime = Date.now();
+    const deltaX = e.deltaX;
+    const motionValue = isOrganization ? organizationX : businessX;
+    const websites = isOrganization ? organizationWebsites : businessWebsites;
+    const currentIndex = isOrganization ? organizationIndex : businessIndex;
+    const velocity = isOrganization ? orgVelocity : busVelocity;
+    const lastScrollTime = isOrganization ? orgLastScrollTime : busLastScrollTime;
+    const scrollTimeout = isOrganization ? orgScrollTimeout : busScrollTimeout;
+    
+    // Calculate velocity for momentum
+    const timeDelta = currentTime - lastScrollTime.current;
+    if (timeDelta > 0) {
+      velocity.current = deltaX / timeDelta;
+    }
+    lastScrollTime.current = currentTime;
+    
+    // Clear existing timeout
+    if (scrollTimeout.current) {
+      clearTimeout(scrollTimeout.current);
+    }
+    
+    // Immediate responsive movement
+    const currentX = motionValue.get();
+    const sensitivity = Math.abs(deltaX) > 50 ? 0.8 : 0.4; // More sensitive for bigger gestures
+    const newX = currentX - (deltaX * sensitivity);
+    
+    // Apply immediate movement without snapping
+    motionValue.set(newX);
+    
+    // Momentum-based settling with smart snapping
+    scrollTimeout.current = setTimeout(() => {
+      const slideWidth = 100 / websites.length;
+      const currentPosition = -motionValue.get() / slideWidth;
+      
+      // Determine target slide based on position and velocity
+      let targetSlide: number;
+      const velocityThreshold = 0.1;
+      
+      if (Math.abs(velocity.current) > velocityThreshold) {
+        // High velocity - move in velocity direction
+        if (velocity.current > 0) {
+          targetSlide = Math.min(Math.ceil(currentPosition), websites.length - 1);
+        } else {
+          targetSlide = Math.max(Math.floor(currentPosition), 0);
+        }
+      } else {
+        // Low velocity - snap to nearest
+        targetSlide = Math.round(currentPosition);
+      }
+      
+      // Clamp to valid range
+      targetSlide = Math.max(0, Math.min(targetSlide, websites.length - 1));
+      
+      // Animate to final position
+      animateToSlide(targetSlide, type);
+      
+      // Reset velocity
+      velocity.current = 0;
+    }, 100); // Short delay for responsive feel
+  }, [organizationX, businessX, organizationIndex, businessIndex, animateToSlide]);
 
   return (
     <section id="templates" className="py-20 bg-ds-white">
@@ -115,20 +213,14 @@ export default function TemplateShowcase() {
                     <div 
                       className="relative overflow-hidden" 
                       style={{ height: "500px" }}
-                      onWheel={(e) => handleWheel(e, 'organization')}
+                      onWheel={(e) => handleAdvancedScroll(e, 'organization')}
                     >
                       {/* Sliding container with all iframes */}
                       <motion.div 
                         className="flex"
-                        style={{ width: `${organizationWebsites.length * 100}%` }}
-                        animate={{ 
-                          x: `-${organizationIndex * (100 / organizationWebsites.length)}%` 
-                        }}
-                        transition={{ 
-                          type: "spring", 
-                          stiffness: 300, 
-                          damping: 30,
-                          mass: 0.8
+                        style={{ 
+                          width: `${organizationWebsites.length * 100}%`,
+                          x: organizationX
                         }}
                       >
                         {organizationWebsites.map((website, index) => (
@@ -198,7 +290,7 @@ export default function TemplateShowcase() {
                         {organizationWebsites.map((_, index) => (
                           <button
                             key={index}
-                            onClick={() => setOrganizationIndex(index)}
+                            onClick={() => animateToSlide(index, 'organization')}
                             className={`w-2 h-2 rounded-full transition-colors ${
                               index === organizationIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
@@ -216,20 +308,14 @@ export default function TemplateShowcase() {
                     <div 
                       className="relative overflow-hidden" 
                       style={{ height: "500px" }}
-                      onWheel={(e) => handleWheel(e, 'business')}
+                      onWheel={(e) => handleAdvancedScroll(e, 'business')}
                     >
                       {/* Sliding container with all iframes */}
                       <motion.div 
                         className="flex"
-                        style={{ width: `${businessWebsites.length * 100}%` }}
-                        animate={{ 
-                          x: `-${businessIndex * (100 / businessWebsites.length)}%` 
-                        }}
-                        transition={{ 
-                          type: "spring", 
-                          stiffness: 300, 
-                          damping: 30,
-                          mass: 0.8
+                        style={{ 
+                          width: `${businessWebsites.length * 100}%`,
+                          x: businessX
                         }}
                       >
                         {businessWebsites.map((website, index) => (
@@ -299,7 +385,7 @@ export default function TemplateShowcase() {
                         {businessWebsites.map((_, index) => (
                           <button
                             key={index}
-                            onClick={() => setBusinessIndex(index)}
+                            onClick={() => animateToSlide(index, 'business')}
                             className={`w-2 h-2 rounded-full transition-colors ${
                               index === businessIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
