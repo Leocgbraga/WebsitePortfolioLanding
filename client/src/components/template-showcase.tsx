@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,6 +10,9 @@ export default function TemplateShowcase() {
   const [businessCarouselIndex, setBusinessCarouselIndex] = useState(0);
   const churchTouchStart = useRef(0);
   const businessTouchStart = useRef(0);
+  const churchRef = useRef<HTMLDivElement>(null);
+  const businessRef = useRef<HTMLDivElement>(null);
+  const lastScrollTime = useRef(0);
 
   const churchWebsites = [
     {
@@ -78,6 +81,63 @@ export default function TemplateShowcase() {
     }
   };
 
+  const handleWheel = (e: React.WheelEvent, type: 'church' | 'business') => {
+    const now = Date.now();
+    
+    // Throttle wheel events to prevent too rapid scrolling
+    if (now - lastScrollTime.current < 300) return;
+    lastScrollTime.current = now;
+
+    // Detect horizontal scroll (deltaX) for trackpad gestures
+    const deltaX = e.deltaX;
+    const deltaY = e.deltaY;
+    
+    // Check if it's a horizontal swipe gesture (common on Mac trackpads)
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
+      e.preventDefault();
+      
+      if (type === 'church') {
+        if (deltaX > 0) {
+          // Swipe left - next
+          setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Swipe right - previous
+          setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
+        }
+      } else {
+        if (deltaX > 0) {
+          // Swipe left - next
+          setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Swipe right - previous
+          setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+        }
+      }
+    }
+    // Also support vertical scroll as fallback
+    else if (Math.abs(deltaY) > 10) {
+      e.preventDefault();
+      
+      if (type === 'church') {
+        if (deltaY > 0) {
+          // Scroll down - next
+          setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Scroll up - previous
+          setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
+        }
+      } else {
+        if (deltaY > 0) {
+          // Scroll down - next
+          setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Scroll up - previous
+          setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+        }
+      }
+    }
+  };
+
   return (
     <section id="templates" className="py-20 bg-ds-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -124,10 +184,12 @@ export default function TemplateShowcase() {
                   <Card className="rounded-lg overflow-hidden shadow-xl">
                     <CardContent className="p-0">
                       <div 
+                        ref={churchRef}
                         className="relative" 
                         style={{ height: "500px" }}
                         onTouchStart={(e) => handleTouchStart(e, 'church')}
                         onTouchEnd={(e) => handleTouchEnd(e, 'church')}
+                        onWheel={(e) => handleWheel(e, 'church')}
                       >
                         <iframe 
                           src={churchWebsites[churchCarouselIndex].url}
@@ -199,10 +261,12 @@ export default function TemplateShowcase() {
                   <Card className="rounded-lg overflow-hidden shadow-xl">
                     <CardContent className="p-0">
                       <div 
+                        ref={businessRef}
                         className="relative" 
                         style={{ height: "500px" }}
                         onTouchStart={(e) => handleTouchStart(e, 'business')}
                         onTouchEnd={(e) => handleTouchEnd(e, 'business')}
+                        onWheel={(e) => handleWheel(e, 'business')}
                       >
                         <iframe 
                           src={businessWebsites[businessCarouselIndex].url}
