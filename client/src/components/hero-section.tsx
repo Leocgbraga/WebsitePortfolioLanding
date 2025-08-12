@@ -2,37 +2,60 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { logger } from "@shared/logger";
 
 export default function HeroSection() {
   const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
+    logger.info('HeroSection', 'Component mounted', {
+      viewportHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
+      scrollPosition: window.scrollY
+    });
+
     const handleScroll = () => {
       if (window.scrollY > 50 && !hasScrolled) {
         setHasScrolled(true);
+        logger.debug('HeroSection', 'Scroll animation triggered', { scrollY: window.scrollY });
       } else if (window.scrollY <= 10 && hasScrolled) {
         setHasScrolled(false);
+        logger.debug('HeroSection', 'Scroll animation reset', { scrollY: window.scrollY });
       }
     };
     
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      logger.info('HeroSection', 'Component unmounted');
+    };
   }, [hasScrolled]);
 
   const scrollToSection = (sectionId: string) => {
+    logger.info('HeroSection', 'User clicked scroll button', { 
+      targetSection: sectionId,
+      currentScrollY: window.scrollY 
+    });
+    
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      logger.warn('HeroSection', 'Target section not found', { sectionId });
     }
   };
 
   return (
     <motion.section 
       id="hero" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient"
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden hero-gradient"
       style={{
         willChange: 'transform, opacity',
-        transform: 'translateZ(0)' // Force hardware acceleration
+        transform: 'translateZ(0)', // Force hardware acceleration
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center'
       }}
       animate={{
         opacity: hasScrolled ? 0 : 1,
@@ -70,10 +93,15 @@ export default function HeroSection() {
       </motion.div>
       
       <motion.div 
-        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
+        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full flex flex-col items-center justify-center"
         style={{
           willChange: 'transform, opacity',
-          transform: 'translateZ(0)'
+          transform: 'translateZ(0)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center'
         }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ 
@@ -87,7 +115,12 @@ export default function HeroSection() {
         }}
       >
         <motion.h1 
-          className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight"
+          className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight text-center w-full"
+          style={{
+            textAlign: 'center',
+            margin: '0 auto',
+            maxWidth: '100%'
+          }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -97,7 +130,12 @@ export default function HeroSection() {
         </motion.h1>
         
         <motion.h2 
-          className="text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-12 sm:mb-16 leading-relaxed"
+          className="text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-12 sm:mb-16 leading-relaxed text-center w-full"
+          style={{
+            textAlign: 'center',
+            margin: '0 auto 3rem auto',
+            maxWidth: '100%'
+          }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -107,7 +145,15 @@ export default function HeroSection() {
         </motion.h2>
         
         <motion.div 
-          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full"
+          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full max-w-2xl mx-auto"
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            width: '100%',
+            maxWidth: '32rem',
+            margin: '0 auto'
+          }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
