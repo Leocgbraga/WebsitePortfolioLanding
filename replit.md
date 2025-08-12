@@ -8,7 +8,15 @@ This is a modern, single-page landing website for Daedastream, a digital develop
 
 ## Recent Changes (August 12, 2025)
 
-### Comprehensive Error Logging System Implemented
+### Hero Section Animation Rebuild
+- **Simplified Animations**: Removed complex scroll-triggered animations that were causing stuttering
+- **Performance Optimized**: Eliminated `hasScrolled` state and conflicting animation layers
+- **Elegant Entrance**: Clean sequential fade-in animations using simple `easeOut` transitions
+- **Stable Centering**: Robust flexbox centering without scroll-dependent styling changes
+- **Improved Performance**: Removed excessive `willChange` properties and complex easing functions
+- **Fixed Carousel Issues**: Synchronized website URLs between preloader and carousel components
+
+### Previous: Comprehensive Error Logging System
 - **Centralized Logger**: Structured logging system (`shared/logger.ts`) with environment-aware configuration
 - **Server-Side Logging**: Enhanced request/response tracking, error handling, and performance monitoring in Express
 - **Client-Side Tracking**: Error boundaries with retry mechanisms, performance tracking hooks, and user interaction logging
