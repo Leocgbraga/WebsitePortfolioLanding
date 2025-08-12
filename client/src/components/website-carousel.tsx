@@ -6,6 +6,7 @@ const WebsiteCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [preloadedFrames, setPreloadedFrames] = useState<Set<number>>(new Set());
+  const [isPaused, setIsPaused] = useState(false);
 
   const websites = [
     {
@@ -52,6 +53,9 @@ const WebsiteCarousel = () => {
       setIsLoading(true);
     }
     setCurrentIndex(nextIndex);
+    // Pause auto-advance temporarily when user navigates manually
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 10000); // Resume after 10 seconds
   };
 
   const prevSlide = () => {
@@ -61,6 +65,9 @@ const WebsiteCarousel = () => {
       setIsLoading(true);
     }
     setCurrentIndex(prevIndex);
+    // Pause auto-advance temporarily when user navigates manually
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 10000); // Resume after 10 seconds
   };
 
   const goToSlide = (index: number) => {
@@ -69,6 +76,9 @@ const WebsiteCarousel = () => {
       setIsLoading(true);
     }
     setCurrentIndex(index);
+    // Pause auto-advance temporarily when user navigates manually
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 10000); // Resume after 10 seconds
   };
 
   // Preload ALL iframes immediately when component mounts
@@ -88,7 +98,7 @@ const WebsiteCarousel = () => {
           pointer-events: none;
         `;
         iframe.onload = () => {
-          console.log(`Preloaded iframe ${index}: ${website.name}`);
+          console.log(`Preloaded iframe ${index}: ${website.title}`);
           setPreloadedFrames(prev => new Set(prev).add(index));
           // If this is the current iframe, make sure loading is hidden
           if (index === currentIndex) {
@@ -97,7 +107,7 @@ const WebsiteCarousel = () => {
           // Keep the iframe in DOM for caching but make it invisible
         };
         iframe.onerror = () => {
-          console.warn(`Failed to preload iframe ${index}: ${website.name}`);
+          console.warn(`Failed to preload iframe ${index}: ${website.title}`);
         };
         
         // Add to document for preloading
@@ -115,11 +125,19 @@ const WebsiteCarousel = () => {
     };
   }, []);
 
-  // Auto-advance carousel every 8 seconds
+  // Auto-advance carousel every 8 seconds (when not paused)
   useEffect(() => {
-    const interval = setInterval(nextSlide, 8000);
-    return () => clearInterval(interval);
-  }, []);
+    if (!isPaused) {
+      const interval = setInterval(() => {
+        const nextIndex = currentIndex === websites.length - 1 ? 0 : currentIndex + 1;
+        if (!preloadedFrames.has(nextIndex)) {
+          setIsLoading(true);
+        }
+        setCurrentIndex(nextIndex);
+      }, 8000);
+      return () => clearInterval(interval);
+    }
+  }, [isPaused, currentIndex, preloadedFrames, websites.length]);
 
   // Handle iframe loading
   const handleIframeLoad = () => {
