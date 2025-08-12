@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import dsLogoPath from "@assets/dslogo_1754958532239.png";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,7 +26,16 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
-            <img src={dsLogoPath} alt="Daedastream Logo" className="h-8 w-8" data-testid="logo-image" />
+            <img 
+              src="/ds-logo.png" 
+              alt="Daedastream Logo" 
+              className="h-8 w-8 object-contain" 
+              data-testid="logo-image"
+              onError={(e) => {
+                console.log('Logo failed to load: /ds-logo.png');
+                e.currentTarget.style.display = 'none';
+              }}
+            />
             <span className="font-bold text-xl text-ds-night" data-testid="text-brand-name">Daedastream</span>
           </div>
           <div className="hidden md:flex space-x-8">
