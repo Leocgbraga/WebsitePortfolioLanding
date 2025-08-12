@@ -10,10 +10,9 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient">
       {/* Animated Background */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-ds-lavender/20 via-ds-white to-ds-azure/10"></div>
         <div className="absolute inset-0 opacity-30">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-ds-azure/10 animate-float"></div>
           <div className="absolute bottom-1/3 right-1/3 w-96 h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>

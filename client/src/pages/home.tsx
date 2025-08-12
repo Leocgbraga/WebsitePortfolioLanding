@@ -18,7 +18,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-ds-white">
       <Navigation />
       <main>
         <HeroSection />
