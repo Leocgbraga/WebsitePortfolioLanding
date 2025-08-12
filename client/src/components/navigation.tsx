@@ -25,7 +25,11 @@ export default function Navigation() {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-3">
+          <button 
+            onClick={() => scrollToSection("hero")}
+            className="flex items-center space-x-3 hover:opacity-80 transition-opacity duration-200"
+            data-testid="button-home-logo"
+          >
             <img 
               src="/ds-logo.png" 
               alt="Daedastream Logo" 
@@ -37,7 +41,7 @@ export default function Navigation() {
               }}
             />
             <span className="font-bold text-xl text-ds-night" data-testid="text-brand-name">Daedastream</span>
-          </div>
+          </button>
           <div className="hidden md:flex space-x-8">
             <button
               onClick={() => scrollToSection("templates")}

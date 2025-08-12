@@ -33,9 +33,9 @@ export default function TeamSection() {
                 <h3 className="text-2xl font-bold text-ds-night mb-2" data-testid="text-team-louis-name">Louis</h3>
                 <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-louis-title">Co-Founder & Lead Developer</p>
                 <p className="text-ds-night/70 leading-relaxed" data-testid="text-team-louis-bio">
-                  With over 8 years of experience in full-stack development, Louis specializes in creating 
-                  scalable web applications and bringing complex ideas to life. He's passionate about clean 
-                  code, user experience, and innovative problem-solving.
+                  With years of experience in web development, Louis specializes in creating elegant websites 
+                  and bringing complex ideas to life. He's passionate about clean code, user experience, 
+                  and innovative problem-solving.
                 </p>
               </CardContent>
             </Card>

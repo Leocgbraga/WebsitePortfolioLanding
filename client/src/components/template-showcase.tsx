@@ -47,97 +47,142 @@ export default function TemplateShowcase() {
             
             <div className="p-8">
               <TabsContent value="church" className="mt-0" data-testid="content-church">
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <Card className="rounded-lg overflow-hidden shadow-lg" data-testid="card-church-template-1">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <a 
+                    href="https://cute-flan-2a4d7b.netlify.app/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group"
+                    data-testid="link-church-template-1"
+                  >
+                    <Card className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                       <CardContent className="p-0">
-                        <div className="relative" style={{ height: "250px" }}>
-                          <iframe 
-                            src="https://cute-flan-2a4d7b.netlify.app/"
-                            className="w-full h-full border-0"
-                            title="Church Template 1"
-                            loading="lazy"
-                          />
+                        <div className="relative overflow-hidden" style={{ height: "200px" }}>
+                          <div 
+                            className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center"
+                            style={{
+                              backgroundImage: `url(https://cute-flan-2a4d7b.netlify.app/)`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center'
+                            }}
+                          >
+                            <div className="bg-white/90 p-4 rounded-lg text-center">
+                              <h4 className="font-semibold text-ds-night text-lg">Modern Church</h4>
+                              <p className="text-xs text-ds-azure mt-1">Click to view live site</p>
+                            </div>
+                          </div>
                         </div>
                         <div className="p-4 bg-white">
-                          <h4 className="font-semibold text-ds-night">Modern Church Design</h4>
+                          <h4 className="font-semibold text-ds-night group-hover:text-ds-azure transition-colors">Modern Church Design</h4>
                           <p className="text-sm text-ds-night/70">Clean, contemporary layout with inspiring visuals</p>
                         </div>
                       </CardContent>
                     </Card>
-                    
-                    <Card className="rounded-lg overflow-hidden shadow-lg" data-testid="card-church-template-2">
+                  </a>
+                  
+                  <a 
+                    href="https://sacred-harbor-7s9hcqhq5z.replit.app" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group"
+                    data-testid="link-church-template-2"
+                  >
+                    <Card className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                       <CardContent className="p-0">
-                        <div className="relative" style={{ height: "250px" }}>
-                          <iframe 
-                            src="https://sacred-harbor-7s9hcqhq5z.replit.app"
-                            className="w-full h-full border-0"
-                            title="Church Template 2"
-                            loading="lazy"
-                          />
+                        <div className="relative overflow-hidden" style={{ height: "200px" }}>
+                          <div className="w-full h-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                            <div className="bg-white/90 p-4 rounded-lg text-center">
+                              <h4 className="font-semibold text-ds-night text-lg">Sacred Harbor</h4>
+                              <p className="text-xs text-ds-azure mt-1">Click to view live site</p>
+                            </div>
+                          </div>
                         </div>
                         <div className="p-4 bg-white">
-                          <h4 className="font-semibold text-ds-night">Sacred Harbor</h4>
+                          <h4 className="font-semibold text-ds-night group-hover:text-ds-azure transition-colors">Sacred Harbor</h4>
                           <p className="text-sm text-ds-night/70">Elegant spiritual community design</p>
                         </div>
                       </CardContent>
                     </Card>
-                  </div>
+                  </a>
                   
-                  <Card className="rounded-lg overflow-hidden shadow-lg" data-testid="card-church-template-3">
-                    <CardContent className="p-0">
-                      <div className="relative" style={{ height: "300px" }}>
-                        <iframe 
-                          src="https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app"
-                          className="w-full h-full border-0"
-                          title="Church Template 3"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="p-4 bg-white">
-                        <h4 className="font-semibold text-ds-night">Simple Church Layout</h4>
-                        <p className="text-sm text-ds-night/70">Minimalist approach focusing on community and worship</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <a 
+                    href="https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group"
+                    data-testid="link-church-template-3"
+                  >
+                    <Card className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                      <CardContent className="p-0">
+                        <div className="relative overflow-hidden" style={{ height: "200px" }}>
+                          <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                            <div className="bg-white/90 p-4 rounded-lg text-center">
+                              <h4 className="font-semibold text-ds-night text-lg">Simple Church</h4>
+                              <p className="text-xs text-ds-azure mt-1">Click to view live site</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white">
+                          <h4 className="font-semibold text-ds-night group-hover:text-ds-azure transition-colors">Simple Church Layout</h4>
+                          <p className="text-sm text-ds-night/70">Minimalist approach focusing on community and worship</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </a>
                 </div>
               </TabsContent>
               
               <TabsContent value="business" className="mt-0" data-testid="content-business">
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="rounded-lg overflow-hidden shadow-lg" data-testid="card-business-ellary">
-                    <CardContent className="p-0">
-                      <div className="relative" style={{ height: "300px" }}>
-                        <iframe 
-                          src="https://ellaryandoula.com"
-                          className="w-full h-full border-0"
-                          title="Ellary Doula Website"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="p-4 bg-white">
-                        <h4 className="font-semibold text-ds-night">Ellary Doula</h4>
-                        <p className="text-sm text-ds-night/70">Professional doula services with warm, caring design</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <a 
+                    href="https://ellaryandoula.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group"
+                    data-testid="link-business-ellary"
+                  >
+                    <Card className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                      <CardContent className="p-0">
+                        <div className="relative overflow-hidden" style={{ height: "250px" }}>
+                          <div className="w-full h-full bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center">
+                            <div className="bg-white/90 p-4 rounded-lg text-center">
+                              <h4 className="font-semibold text-ds-night text-lg">Ellary Doula</h4>
+                              <p className="text-xs text-ds-azure mt-1">Click to view live site</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white">
+                          <h4 className="font-semibold text-ds-night group-hover:text-ds-azure transition-colors">Ellary Doula</h4>
+                          <p className="text-sm text-ds-night/70">Professional doula services with warm, caring design</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </a>
                   
-                  <Card className="rounded-lg overflow-hidden shadow-lg" data-testid="card-business-aerocell">
-                    <CardContent className="p-0">
-                      <div className="relative" style={{ height: "300px" }}>
-                        <iframe 
-                          src="https://aerocell.replit.app"
-                          className="w-full h-full border-0"
-                          title="Aerocell Website"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="p-4 bg-white">
-                        <h4 className="font-semibold text-ds-night">Aerocell</h4>
-                        <p className="text-sm text-ds-night/70">Technology-focused business solution</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <a 
+                    href="https://aerocell.replit.app" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group"
+                    data-testid="link-business-aerocell"
+                  >
+                    <Card className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                      <CardContent className="p-0">
+                        <div className="relative overflow-hidden" style={{ height: "250px" }}>
+                          <div className="w-full h-full bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center">
+                            <div className="bg-white/90 p-4 rounded-lg text-center">
+                              <h4 className="font-semibold text-ds-night text-lg">Aerocell</h4>
+                              <p className="text-xs text-ds-azure mt-1">Click to view live site</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white">
+                          <h4 className="font-semibold text-ds-night group-hover:text-ds-azure transition-colors">Aerocell</h4>
+                          <p className="text-sm text-ds-night/70">Technology-focused business solution</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </a>
                 </div>
               </TabsContent>
             </div>
