@@ -1,0 +1,83 @@
+# Daedastream Landing Site
+
+## Overview
+
+This is a modern, single-page landing website for Daedastream, a digital development studio based in San Diego, California. The site showcases the company's services, templates, team, and contact information with a clean, professional design that reflects their brand identity. Built as a full-stack application with React frontend and Express backend, it demonstrates modern web development practices and serves as both a business website and a portfolio piece.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript for type safety and modern development patterns
+- **Routing**: Wouter for lightweight client-side routing
+- **UI Components**: Radix UI primitives with shadcn/ui component library for consistent, accessible design
+- **Styling**: Tailwind CSS with custom design system variables implementing Daedastream's brand colors (Azure blue, Lavender, Night black, White)
+- **Animations**: Framer Motion for smooth, professional animations and page transitions
+- **State Management**: TanStack Query for server state management and caching
+- **Build Tool**: Vite for fast development and optimized production builds
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules for modern JavaScript features
+- **Development**: TSX for TypeScript execution in development
+- **Production**: ESBuild for fast, optimized bundling
+
+### Data Layer
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Database**: PostgreSQL (configured for Neon serverless)
+- **Schema**: Shared TypeScript schema definitions between frontend and backend
+- **Validation**: Zod for runtime type validation and schema generation
+- **Session Storage**: PostgreSQL session store with connect-pg-simple
+
+### Design System
+- **Typography**: Inter font family for consistent, modern text rendering
+- **Color Palette**: Custom CSS variables implementing brand colors:
+  - Primary (Azure): #2D80FF for interactive elements
+  - Background (Lavender): #D8E6FF for section separation
+  - Text (Night): #0A0A0A for high contrast readability
+  - Base (White): #FFFFFF for clean backgrounds
+- **Component System**: Consistent spacing, border radius, and shadow utilities
+- **Responsive Design**: Mobile-first approach with Tailwind breakpoints
+
+### Content Sections
+- **Hero Section**: Animated background with call-to-action buttons
+- **Template Showcase**: Tabbed interface displaying work examples
+- **About Section**: Company story and philosophy
+- **Services Section**: Pricing packages with detailed feature lists
+- **Team Section**: Founder profiles and background
+- **Contact Section**: Direct email and social media links
+
+## External Dependencies
+
+### UI and Styling
+- **@radix-ui/\***: Accessible, unstyled UI primitives for complex components
+- **tailwindcss**: Utility-first CSS framework for rapid styling
+- **class-variance-authority**: Type-safe variant API for component styling
+- **framer-motion**: Production-ready motion library for React animations
+
+### Database and ORM
+- **@neondatabase/serverless**: Serverless PostgreSQL driver for Neon
+- **drizzle-orm**: Type-safe ORM with excellent TypeScript integration
+- **drizzle-zod**: Schema validation integration between Drizzle and Zod
+
+### Development Tools
+- **vite**: Next-generation frontend build tool
+- **typescript**: Static type checking and enhanced development experience
+- **tsx**: TypeScript execution engine for development
+- **esbuild**: Fast JavaScript bundler for production builds
+
+### State Management
+- **@tanstack/react-query**: Server state management with caching and synchronization
+- **wouter**: Minimalist routing library for React applications
+
+### Session Management
+- **express-session**: Session middleware for Express
+- **connect-pg-simple**: PostgreSQL session store adapter
+
+### Forms and Validation
+- **react-hook-form**: Performant forms library with minimal re-renders
+- **@hookform/resolvers**: Validation resolvers for popular schema libraries
+- **zod**: TypeScript-first schema validation library

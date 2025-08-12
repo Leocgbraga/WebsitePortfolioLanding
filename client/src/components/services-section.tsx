@@ -1,0 +1,161 @@
+import { motion } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Check, Search, Palette, MapPin } from "lucide-react";
+
+export default function ServicesSection() {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return (
+    <section id="services" className="py-20 bg-ds-lavender">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl font-bold text-ds-night mb-4" data-testid="text-services-title">Our Packages</h2>
+          <p className="text-xl text-ds-night/70" data-testid="text-services-subtitle">Clear pricing for foundational web services</p>
+        </motion.div>
+        
+        {/* Pricing Cards */}
+        <motion.div 
+          className="grid md:grid-cols-2 gap-8 mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          {/* Website Refresh Card */}
+          <Card className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-website-refresh">
+            <CardHeader className="text-center mb-6 p-0">
+              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Website Refresh</CardTitle>
+              <div className="text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-refresh">Starting at $1,000</div>
+              <p className="text-ds-night/70 leading-relaxed">
+                Perfect for modernizing your existing site with a new design using your current content. 
+                Breathe new life into your digital presence with contemporary aesthetics and improved user experience.
+              </p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Modern responsive design
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Content optimization
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Performance improvements
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Mobile optimization
+                </li>
+              </ul>
+              <Button 
+                className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
+                data-testid="button-get-started-refresh"
+              >
+                Get Started
+              </Button>
+            </CardContent>
+          </Card>
+          
+          {/* Complete Overhaul Card */}
+          <Card className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-2 border-ds-azure" data-testid="card-complete-overhaul">
+            <CardHeader className="text-center mb-6 p-0">
+              <div className="inline-block bg-ds-azure text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">Most Popular</div>
+              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Complete Overhaul</CardTitle>
+              <div className="text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-overhaul">Starting at $2,000</div>
+              <p className="text-ds-night/70 leading-relaxed">
+                A full redesign complete with professionally crafted content to tell your unique story. 
+                Transform your entire digital identity with strategic messaging and stunning visuals.
+              </p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Complete redesign from scratch
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Professional content creation
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Brand strategy consultation
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Advanced functionality
+                </li>
+                <li className="flex items-center text-ds-night/80">
+                  <Check className="text-ds-azure mr-3 w-5 h-5" />
+                  Ongoing support included
+                </li>
+              </ul>
+              <Button 
+                className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
+                data-testid="button-get-started-overhaul"
+              >
+                Get Started
+              </Button>
+            </CardContent>
+          </Card>
+        </motion.div>
+        
+        {/* Available Enhancements */}
+        <motion.div 
+          className="bg-white rounded-2xl p-8 shadow-lg"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          viewport={{ once: true }}
+          data-testid="card-enhancements"
+        >
+          <h3 className="text-2xl font-bold text-ds-night text-center mb-8">Available Enhancements</h3>
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            <div className="text-center">
+              <Search className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
+              <h4 className="font-semibold text-ds-night mb-2">SEO Enhancement</h4>
+              <p className="text-ds-night/70 text-sm">Boost your search rankings and visibility</p>
+            </div>
+            <div className="text-center">
+              <Palette className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
+              <h4 className="font-semibold text-ds-night mb-2">Logo & Graphic Design</h4>
+              <p className="text-ds-night/70 text-sm">Custom visual identity and branding</p>
+            </div>
+            <div className="text-center">
+              <MapPin className="text-ds-azure text-3xl mb-4 mx-auto w-12 h-12" />
+              <h4 className="font-semibold text-ds-night mb-2">Google Business Management</h4>
+              <p className="text-ds-night/70 text-sm">Optimize your local business presence</p>
+            </div>
+          </div>
+          
+          {/* CTA */}
+          <div className="text-center">
+            <h4 className="text-xl font-semibold text-ds-night mb-6">Have a different project in mind?</h4>
+            <Button 
+              onClick={() => scrollToSection("contact")}
+              className="bg-ds-azure text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-ds-azure/90 transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              data-testid="button-book-consultation"
+            >
+              Book a Free Consultation
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
