@@ -11,6 +11,12 @@ export default function HeroSection() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Calculate animation values based on scroll
+  const scrollProgress = Math.min(scrollY / (window.innerHeight * 0.8), 1);
+  const opacity = 1 - scrollProgress;
+  const translateY = scrollY * 0.5;
+  const scale = 1 - scrollProgress * 0.1;
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -21,14 +27,18 @@ export default function HeroSection() {
   return (
     <section 
       id="hero" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient transition-all duration-300 ease-out"
       style={{
-        transform: `translateY(${scrollY * 0.5}px)`,
+        transform: `translateY(${translateY}px) scale(${scale})`,
+        opacity: opacity,
       }}
     >
       {/* Animated Background */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 opacity-30">
+        <div 
+          className="absolute inset-0 opacity-30 transition-opacity duration-300"
+          style={{ opacity: opacity * 0.3 }}
+        >
           <div className="absolute top-1/4 left-1/4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full bg-ds-azure/10 animate-float"></div>
           <div className="absolute bottom-1/3 right-1/3 w-48 h-48 sm:w-64 sm:h-64 md:w-96 md:h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>
           <div className="absolute top-1/2 right-1/4 w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-full bg-ds-azure/5 animate-float-slow"></div>
@@ -36,10 +46,14 @@ export default function HeroSection() {
       </div>
       
       <motion.div 
-        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
+        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full transition-all duration-300 ease-out"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
+        style={{
+          transform: `translateY(${scrollY * 0.2}px)`,
+          opacity: opacity,
+        }}
       >
         <motion.h1 
           className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight"
