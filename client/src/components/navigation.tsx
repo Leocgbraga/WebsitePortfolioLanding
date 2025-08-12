@@ -50,11 +50,11 @@ export default function Navigation() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex space-x-8">
               <button
-                onClick={() => scrollToSection("templates")}
+                onClick={() => scrollToSection("about")}
                 className="text-ds-night hover:text-ds-azure transition-colors duration-200 font-medium"
-                data-testid="link-past-work"
+                data-testid="link-about"
               >
-                Past Work
+                About
               </button>
               <button
                 onClick={() => scrollToSection("services")}
@@ -92,11 +92,11 @@ export default function Navigation() {
           <div className="fixed top-16 left-0 right-0 bg-white shadow-xl border-b border-gray-100">
             <div className="px-4 py-6 space-y-4">
               <button
-                onClick={() => scrollToSection("templates")}
+                onClick={() => scrollToSection("about")}
                 className="block w-full text-left py-3 px-4 text-lg font-medium text-ds-night hover:text-ds-azure hover:bg-ds-lavender/20 rounded-lg transition-all duration-200"
-                data-testid="mobile-link-past-work"
+                data-testid="mobile-link-about"
               >
-                Past Work
+                About
               </button>
               <button
                 onClick={() => scrollToSection("services")}

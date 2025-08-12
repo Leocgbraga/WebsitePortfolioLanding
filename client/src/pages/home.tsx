@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import TemplateShowcase from "@/components/template-showcase";
+
 import AboutSection from "@/components/about-section";
 import ServicesSection from "@/components/services-section";
 import TeamSection from "@/components/team-section";
@@ -22,7 +22,7 @@ export default function Home() {
       <Navigation />
       <main>
         <HeroSection />
-        <TemplateShowcase />
+  
         <AboutSection />
         <ServicesSection />
         <TeamSection />
