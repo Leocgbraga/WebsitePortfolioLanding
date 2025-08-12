@@ -212,7 +212,7 @@ const WebsiteCarousel = () => {
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
                 index === currentIndex 
                   ? 'bg-ds-azure scale-125 shadow-lg' 
-                  : 'bg-ds-night/30 hover:bg-ds-night/50 hover:scale-110'
+                  : 'bg-ds-lavender/50 hover:bg-ds-lavender/70 hover:scale-110'
               }`}
               aria-label={`Go to website ${index + 1}`}
               data-testid={`dot-indicator-${index}`}
