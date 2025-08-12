@@ -27,17 +27,17 @@ export default function HeroSection() {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <motion.h1 
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ds-night mb-6 leading-tight"
+          className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-8 leading-tight tracking-tight"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           data-testid="text-hero-title"
         >
-          Custom website design, <span className="text-ds-azure">based in San Diego</span>
+          Custom website design, <span className="text-ds-azure font-black">based in San Diego</span>
         </motion.h1>
         
         <motion.h2 
-          className="text-xl sm:text-2xl lg:text-3xl text-ds-night/80 mb-12 leading-relaxed"
+          className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-16 leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -54,7 +54,7 @@ export default function HeroSection() {
         >
           <Button
             onClick={() => scrollToSection("templates")}
-            className="bg-ds-azure text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-ds-azure/90 transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl"
+            className="bg-ds-azure text-white px-12 py-6 rounded-xl font-bold text-xl hover:bg-ds-azure/90 transition-all duration-300 transform hover:scale-110 shadow-2xl hover:shadow-3xl border-4 border-ds-azure"
             data-testid="button-view-work"
           >
             View Our Work
@@ -62,7 +62,7 @@ export default function HeroSection() {
           <Button
             onClick={() => scrollToSection("services")}
             variant="outline"
-            className="border-2 border-ds-azure text-ds-azure px-8 py-4 rounded-lg font-semibold text-lg hover:bg-ds-azure hover:text-white transition-all duration-200 transform hover:scale-105"
+            className="border-4 border-ds-azure text-ds-azure px-12 py-6 rounded-xl font-bold text-xl hover:bg-ds-azure hover:text-white transition-all duration-300 transform hover:scale-110 shadow-xl hover:shadow-2xl"
             data-testid="button-our-services"
           >
             Our Services
