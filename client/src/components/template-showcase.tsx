@@ -58,7 +58,7 @@ export default function TemplateShowcase() {
     setBusinessIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
   };
 
-  const handleWheel = (e: React.WheelEvent, type: 'organization' | 'business') => {
+  const handleWheel = (e: any, type: 'organization' | 'business') => {
     // Simple horizontal scroll detection
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       e.preventDefault();
@@ -117,22 +117,28 @@ export default function TemplateShowcase() {
                       style={{ height: "500px" }}
                       onWheel={(e) => handleWheel(e, 'organization')}
                     >
-                      <iframe 
-                        src={organizationWebsites[organizationIndex].url}
-                        className="w-full h-full border-0"
-                        title={organizationWebsites[organizationIndex].title}
-                        loading="eager"
-                      />
+                      {/* Render all organization iframes, but only show the current one */}
+                      {organizationWebsites.map((website, index) => (
+                        <iframe 
+                          key={website.url}
+                          src={website.url}
+                          className={`absolute inset-0 w-full h-full border-0 transition-opacity duration-300 ${
+                            index === organizationIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                          }`}
+                          title={website.title}
+                          loading="eager"
+                        />
+                      ))}
                       
                       {/* Click overlay to visit site */}
                       <div 
-                        className="absolute inset-0 bg-transparent cursor-pointer" 
+                        className="absolute inset-0 bg-transparent cursor-pointer z-20" 
                         onClick={() => window.open(organizationWebsites[organizationIndex].url, '_blank')}
                         title="Click to visit site"
                       />
                       
                       {/* Visit button */}
-                      <div className="absolute top-4 right-4">
+                      <div className="absolute top-4 right-4 z-30">
                         <Button
                           onClick={() => window.open(organizationWebsites[organizationIndex].url, '_blank')}
                           className="bg-ds-azure text-white hover:bg-ds-azure/90 shadow-lg"
@@ -144,7 +150,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Left arrow */}
-                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
+                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-30">
                         <Button
                           onClick={prevOrganization}
                           variant="ghost"
@@ -156,7 +162,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Right arrow */}
-                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-30">
                         <Button
                           onClick={nextOrganization}
                           variant="ghost"
@@ -168,7 +174,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
                         {organizationWebsites.map((_, index) => (
                           <button
                             key={index}
@@ -192,22 +198,28 @@ export default function TemplateShowcase() {
                       style={{ height: "500px" }}
                       onWheel={(e) => handleWheel(e, 'business')}
                     >
-                      <iframe 
-                        src={businessWebsites[businessIndex].url}
-                        className="w-full h-full border-0"
-                        title={businessWebsites[businessIndex].title}
-                        loading="eager"
-                      />
+                      {/* Render all business iframes, but only show the current one */}
+                      {businessWebsites.map((website, index) => (
+                        <iframe 
+                          key={website.url}
+                          src={website.url}
+                          className={`absolute inset-0 w-full h-full border-0 transition-opacity duration-300 ${
+                            index === businessIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                          }`}
+                          title={website.title}
+                          loading="eager"
+                        />
+                      ))}
                       
                       {/* Click overlay to visit site */}
                       <div 
-                        className="absolute inset-0 bg-transparent cursor-pointer" 
+                        className="absolute inset-0 bg-transparent cursor-pointer z-20" 
                         onClick={() => window.open(businessWebsites[businessIndex].url, '_blank')}
                         title="Click to visit site"
                       />
                       
                       {/* Visit button */}
-                      <div className="absolute top-4 right-4">
+                      <div className="absolute top-4 right-4 z-30">
                         <Button
                           onClick={() => window.open(businessWebsites[businessIndex].url, '_blank')}
                           className="bg-ds-azure text-white hover:bg-ds-azure/90 shadow-lg"
@@ -219,7 +231,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Left arrow */}
-                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
+                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-30">
                         <Button
                           onClick={prevBusiness}
                           variant="ghost"
@@ -231,7 +243,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Right arrow */}
-                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-30">
                         <Button
                           onClick={nextBusiness}
                           variant="ghost"
@@ -243,7 +255,7 @@ export default function TemplateShowcase() {
                       </div>
 
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm">
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
                         {businessWebsites.map((_, index) => (
                           <button
                             key={index}
