@@ -1,12 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { logger } from "@shared/logger";
 
 const WebsiteCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [preloadedFrames, setPreloadedFrames] = useState<Set<number>>(new Set());
   const [isPaused, setIsPaused] = useState(false);
+  
+  // Initialize logging for this component
+  useEffect(() => {
+    logger.info('WebsiteCarousel', 'Component mounted', {
+      totalWebsites: websites.length,
+      initialIndex: currentIndex,
+      userAgent: navigator.userAgent,
+      screenSize: {
+        width: window.innerWidth,
+        height: window.innerHeight
+      }
+    });
+    
+    return () => {
+      logger.info('WebsiteCarousel', 'Component unmounted', {
+        finalIndex: currentIndex,
+        preloadedCount: preloadedFrames.size
+      });
+    };
+  }, []);
 
   const websites = [
     {
@@ -48,9 +69,22 @@ const WebsiteCarousel = () => {
 
   const nextSlide = () => {
     const nextIndex = currentIndex === websites.length - 1 ? 0 : currentIndex + 1;
+    
+    logger.info('WebsiteCarousel', 'User navigated to next slide', {
+      fromIndex: currentIndex,
+      toIndex: nextIndex,
+      websiteTitle: websites[nextIndex].title,
+      isPreloaded: preloadedFrames.has(nextIndex),
+      navigationMethod: 'next-button'
+    });
+    
     // Only show loading if iframe is not preloaded
     if (!preloadedFrames.has(nextIndex)) {
       setIsLoading(true);
+      logger.warn('WebsiteCarousel', 'Iframe not preloaded, showing loading state', {
+        index: nextIndex,
+        websiteTitle: websites[nextIndex].title
+      });
     }
     setCurrentIndex(nextIndex);
     // Pause auto-advance temporarily when user navigates manually
@@ -99,6 +133,12 @@ const WebsiteCarousel = () => {
         `;
         iframe.onload = () => {
           console.log(`Preloaded iframe ${index}: ${website.title}`);
+          logger.info('WebsiteCarousel', 'Iframe preloaded successfully', {
+            index,
+            websiteTitle: website.title,
+            websiteUrl: website.url,
+            loadTime: performance.now()
+          });
           setPreloadedFrames(prev => new Set(prev).add(index));
           // If this is the current iframe, make sure loading is hidden
           if (index === currentIndex) {
@@ -108,6 +148,12 @@ const WebsiteCarousel = () => {
         };
         iframe.onerror = () => {
           console.warn(`Failed to preload iframe ${index}: ${website.title}`);
+          logger.error('WebsiteCarousel', 'Iframe preload failed', undefined, {
+            index,
+            websiteTitle: website.title,
+            websiteUrl: website.url,
+            errorType: 'iframe-load-error'
+          });
         };
         
         // Add to document for preloading
