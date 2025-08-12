@@ -24,7 +24,7 @@ export default function TemplateShowcase() {
       description: "Elegant spiritual community design"
     },
     {
-      url: "https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app",
+      url: "https://simple-church-template.netlify.app/",
       title: "Simple Church",
       description: "Minimalist approach focusing on community and worship"
     }
@@ -90,7 +90,7 @@ export default function TemplateShowcase() {
   };
 
   return (
-    <section id="templates" className="py-20 bg-ds-white">
+    <section id="templates" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16"
