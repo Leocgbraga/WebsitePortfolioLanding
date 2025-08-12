@@ -40,39 +40,18 @@ export default function Navigation() {
           </div>
           <div className="hidden md:flex space-x-8">
             <button
-              onClick={() => scrollToSection("hero")}
-              className="text-ds-night hover:text-ds-azure transition-colors duration-200"
-              data-testid="link-home"
-            >
-              Home
-            </button>
-            <button
               onClick={() => scrollToSection("templates")}
               className="text-ds-night hover:text-ds-azure transition-colors duration-200"
-              data-testid="link-templates"
+              data-testid="link-past-work"
             >
-              Templates
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="text-ds-night hover:text-ds-azure transition-colors duration-200"
-              data-testid="link-about"
-            >
-              About
+              Past Work
             </button>
             <button
               onClick={() => scrollToSection("services")}
               className="text-ds-night hover:text-ds-azure transition-colors duration-200"
-              data-testid="link-services"
+              data-testid="link-pricing"
             >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("team")}
-              className="text-ds-night hover:text-ds-azure transition-colors duration-200"
-              data-testid="link-team"
-            >
-              Team
+              Pricing
             </button>
             <button
               onClick={() => scrollToSection("contact")}
