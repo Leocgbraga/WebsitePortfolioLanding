@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const WebsiteCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [preloadedFrames, setPreloadedFrames] = useState<Set<number>>(new Set());
 
   const websites = [
@@ -90,6 +90,10 @@ const WebsiteCarousel = () => {
         iframe.onload = () => {
           console.log(`Preloaded iframe ${index}: ${website.name}`);
           setPreloadedFrames(prev => new Set(prev).add(index));
+          // If this is the current iframe, make sure loading is hidden
+          if (index === currentIndex) {
+            setIsLoading(false);
+          }
           // Keep the iframe in DOM for caching but make it invisible
         };
         iframe.onerror = () => {
@@ -134,10 +138,10 @@ const WebsiteCarousel = () => {
     } else {
       // If not preloaded yet, show loading state briefly
       setIsLoading(true);
-      // Set a timeout to hide loading after 2 seconds max
+      // Set a timeout to hide loading after 1 second max
       const timeout = setTimeout(() => {
         setIsLoading(false);
-      }, 2000);
+      }, 1000);
       return () => clearTimeout(timeout);
     }
   }, [currentIndex, preloadedFrames]);
