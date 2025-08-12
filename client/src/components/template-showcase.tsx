@@ -54,15 +54,7 @@ export default function TemplateShowcase() {
   ];
 
   const nextOrganization = () => {
-    setOrganizationIndex(prev => {
-      if (prev === organizationWebsites.length - 1) {
-        // Switch to businesses tab when reaching the end
-        setActiveTab("businesses");
-        setBusinessIndex(0);
-        return 0;
-      }
-      return prev + 1;
-    });
+    setOrganizationIndex(prev => prev === organizationWebsites.length - 1 ? 0 : prev + 1);
   };
 
   const prevOrganization = () => {
@@ -133,7 +125,7 @@ export default function TemplateShowcase() {
                   <CardContent className="p-0">
                     <div 
                       className="relative" 
-                      style={{ height: "300px", minHeight: "250px" }}
+                      style={{ height: "600px" }}
                       onWheel={(e) => handleWheel(e, 'organization')}
                     >
                       {/* Render all organization iframes, but only show the current one */}
@@ -194,13 +186,26 @@ export default function TemplateShowcase() {
                         </Button>
                       </div>
 
+                      {/* Current website info */}
+                      <div className="absolute bottom-4 left-4 z-30 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-xl max-w-sm">
+                        <h3 className="font-bold text-ds-night text-lg mb-2">
+                          {organizationWebsites[organizationIndex].title}
+                        </h3>
+                        <p className="text-ds-night/70 text-sm leading-relaxed mb-2">
+                          {organizationWebsites[organizationIndex].description}
+                        </p>
+                        <div className="text-xs text-ds-azure font-medium">
+                          {organizationIndex + 1} of {organizationWebsites.length}
+                        </div>
+                      </div>
+
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
+                      <div className="absolute bottom-4 right-4 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
                         {organizationWebsites.map((_, index) => (
                           <button
                             key={index}
                             onClick={() => setOrganizationIndex(index)}
-                            className={`w-2 h-2 rounded-full transition-colors ${
+                            className={`w-3 h-3 rounded-full transition-colors ${
                               index === organizationIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
                           />
@@ -216,7 +221,7 @@ export default function TemplateShowcase() {
                   <CardContent className="p-0">
                     <div 
                       className="relative" 
-                      style={{ height: "500px" }}
+                      style={{ height: "600px" }}
                       onWheel={(e) => handleWheel(e, 'business')}
                     >
                       {/* Render all business iframes, but only show the current one */}
@@ -277,13 +282,26 @@ export default function TemplateShowcase() {
                         </Button>
                       </div>
 
+                      {/* Current website info */}
+                      <div className="absolute bottom-4 left-4 z-30 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-xl max-w-sm">
+                        <h3 className="font-bold text-ds-night text-lg mb-2">
+                          {businessWebsites[businessIndex].title}
+                        </h3>
+                        <p className="text-ds-night/70 text-sm leading-relaxed mb-2">
+                          {businessWebsites[businessIndex].description}
+                        </p>
+                        <div className="text-xs text-ds-azure font-medium">
+                          {businessIndex + 1} of {businessWebsites.length}
+                        </div>
+                      </div>
+
                       {/* Dots */}
-                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
+                      <div className="absolute bottom-4 right-4 flex gap-2 bg-ds-white/95 backdrop-blur-sm rounded-full px-3 py-2 border border-gray-100 shadow-sm z-30">
                         {businessWebsites.map((_, index) => (
                           <button
                             key={index}
                             onClick={() => setBusinessIndex(index)}
-                            className={`w-2 h-2 rounded-full transition-colors ${
+                            className={`w-3 h-3 rounded-full transition-colors ${
                               index === businessIndex ? 'bg-ds-azure' : 'bg-gray-400'
                             }`}
                           />
