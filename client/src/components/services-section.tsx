@@ -89,11 +89,7 @@ export default function ServicesSection() {
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Professional content creation
-                </li>
-                <li className="flex items-center text-ds-night/80">
-                  <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Brand strategy consultation
+                  Content development
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
