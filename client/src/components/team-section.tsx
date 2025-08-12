@@ -74,10 +74,11 @@ export default function TeamSection() {
           viewport={{ once: true }}
         >
           <p className="text-lg text-ds-night/80 leading-relaxed" data-testid="text-team-description">
-            Daedastream was started by passionate developers who recognized the need for high-quality, 
-            custom digital solutions in today's competitive landscape. We believe that every business 
-            deserves a digital presence that truly represents their unique value proposition and connects 
-            meaningfully with their audience. It's not.
+            Daedastream was founded by passionate developers who recognized the need for high-quality, 
+            custom digital solutions in today's competitive landscape. We believe that every organization 
+            deserves a digital presence that truly represents their unique identity and connects 
+            meaningfully with their audience. Our mission is to bridge the gap between vision and reality, 
+            creating digital experiences that not only look exceptional but drive real results.
           </p>
         </motion.div>
       </div>
