@@ -98,7 +98,7 @@ const WebsiteCarousel = () => {
             Past Work
           </h2>
           <p className="text-lg sm:text-xl text-ds-night/70 max-w-3xl mx-auto leading-relaxed" data-testid="text-past-work-description">
-            Explore our collection of custom-built websites, from elegant church templates to modern business solutions. Each project showcases our commitment to exceptional design and functionality.
+            Explore our collection of custom-built websites and templates
           </p>
         </motion.div>
 
