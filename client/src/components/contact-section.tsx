@@ -1,22 +1,7 @@
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 
 export default function ContactSection() {
-  useEffect(() => {
-    // Load Calendly script
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    document.body.appendChild(script);
 
-    return () => {
-      // Cleanup script on unmount
-      const existingScript = document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]');
-      if (existingScript) {
-        document.body.removeChild(existingScript);
-      }
-    };
-  }, []);
 
   return (
     <section id="contact" className="py-20">
@@ -122,12 +107,15 @@ export default function ContactSection() {
                 viewport={{ once: true }}
                 className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden"
               >
-                <div 
-                  className="calendly-inline-widget" 
-                  data-url="https://calendly.com/leobraga-daedastream/30min?hide_event_type_details=1&hide_gdpr_banner=1&text_color=0a0a0a&primary_color=2d80ff" 
-                  style={{ minWidth: '320px', height: '700px' }}
-                  data-testid="calendly-widget"
-                ></div>
+                <iframe
+                  src="https://calendly.com/leobraga-daedastream/30min?embed_domain=localhost&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&text_color=0a0a0a&primary_color=2d80ff"
+                  width="100%"
+                  height="700"
+                  frameBorder="0"
+                  title="Schedule a meeting"
+                  data-testid="calendly-iframe"
+                  className="min-h-[700px]"
+                ></iframe>
               </motion.div>
             </div>
           </div>
