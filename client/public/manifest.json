@@ -1,0 +1,26 @@
+{
+  "name": "Daedastream - Digital Development Studio",
+  "short_name": "Daedastream",
+  "description": "Professional custom website design and development services in San Diego",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#D8E6FF",
+  "theme_color": "#2D80FF",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
