@@ -33,8 +33,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           data-testid="text-hero-title"
         >
-          Digital development studio<br />
-          <span className="text-ds-azure">based in San Diego, California</span>
+          Custom website design, <span className="text-ds-azure">based in San Diego</span>
         </motion.h1>
         
         <motion.h2 
@@ -44,7 +43,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           data-testid="text-hero-subtitle"
         >
-          End-to-end custom software solutions by Daedastream
+          End-to-end custom solutions by Daedastream
         </motion.h2>
         
         <motion.div 
