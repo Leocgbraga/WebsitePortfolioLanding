@@ -97,7 +97,7 @@ export default function ServicesSection() {
                 </li>
                 <li className="flex items-center text-ds-night/80">
                   <Plus className="text-ds-azure mr-3 w-5 h-5" />
-                  And much more!
+                  Much more!
                 </li>
               </ul>
               <Button 
