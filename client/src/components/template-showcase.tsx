@@ -93,14 +93,14 @@ export default function TemplateShowcase() {
     <section id="templates" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-ds-night mb-4">Past Work</h2>
-          <p className="text-xl text-ds-night/70 max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-4">Past Work</h2>
+          <p className="text-lg sm:text-xl text-ds-night/70 max-w-2xl mx-auto px-4">
             Explore our carefully crafted websites that demonstrate our design expertise and attention to detail.
           </p>
         </motion.div>
@@ -111,29 +111,29 @@ export default function TemplateShowcase() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="bg-white rounded-2xl shadow-xl overflow-hidden">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="bg-white rounded-lg sm:rounded-2xl shadow-xl overflow-hidden">
             <TabsList className="w-full h-auto p-0 bg-transparent border-b border-gray-200 rounded-none">
               <TabsTrigger 
                 value="organizations" 
-                className="flex-1 py-4 px-6 text-center font-semibold text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
+                className="flex-1 py-3 sm:py-4 px-4 sm:px-6 text-center font-semibold text-base sm:text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
               >
                 Organizations
               </TabsTrigger>
               <TabsTrigger 
                 value="businesses" 
-                className="flex-1 py-4 px-6 text-center font-semibold text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
+                className="flex-1 py-3 sm:py-4 px-4 sm:px-6 text-center font-semibold text-base sm:text-lg rounded-none data-[state=active]:bg-ds-azure data-[state=active]:text-white"
               >
                 Businesses
               </TabsTrigger>
             </TabsList>
             
-            <div className="p-8">
+            <div className="p-4 sm:p-6 lg:p-8">
               <TabsContent value="organizations" className="mt-0">
                 <Card className="rounded-lg overflow-hidden shadow-xl">
                   <CardContent className="p-0">
                     <div 
                       className="relative" 
-                      style={{ height: "500px" }}
+                      style={{ height: "300px", minHeight: "250px" }}
                       onWheel={(e) => handleWheel(e, 'organization')}
                     >
                       {/* Render all organization iframes, but only show the current one */}

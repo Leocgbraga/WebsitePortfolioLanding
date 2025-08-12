@@ -15,29 +15,29 @@ export default function ServicesSection() {
     <section id="services" className="py-20 bg-ds-lavender">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-ds-night mb-4" data-testid="text-services-title">Our Packages</h2>
-          <p className="text-xl text-ds-night/70" data-testid="text-services-subtitle">Clear pricing for foundational web services</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-4" data-testid="text-services-title">Our Packages</h2>
+          <p className="text-lg sm:text-xl text-ds-night/70" data-testid="text-services-subtitle">Clear pricing for foundational web services</p>
         </motion.div>
         
         {/* Pricing Cards */}
         <motion.div 
-          className="grid md:grid-cols-2 gap-8 mb-16"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
           {/* Website Refresh Card */}
-          <Card className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-website-refresh">
-            <CardHeader className="text-center mb-6 p-0">
-              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Website Refresh</CardTitle>
-              <div className="text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-refresh">Starting at $1,000</div>
+          <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-website-refresh">
+            <CardHeader className="text-center mb-4 sm:mb-6 p-0">
+              <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Website Refresh</CardTitle>
+              <div className="text-3xl sm:text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-refresh">Starting at $1,000</div>
               <p className="text-ds-night/70 leading-relaxed">
                 Perfect for modernizing your existing site with a new design using your current content. 
                 Breathe new life into your digital presence with contemporary aesthetics and improved user experience.
@@ -72,10 +72,10 @@ export default function ServicesSection() {
           </Card>
           
           {/* Complete Overhaul Card */}
-          <Card className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-2 border-ds-azure" data-testid="card-complete-overhaul">
-            <CardHeader className="text-center mb-6 p-0">
-              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Built From Scratch</CardTitle>
-              <div className="text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-overhaul">Starting at $2,000</div>
+          <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-2 border-ds-azure" data-testid="card-complete-overhaul">
+            <CardHeader className="text-center mb-4 sm:mb-6 p-0">
+              <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Built From Scratch</CardTitle>
+              <div className="text-3xl sm:text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-overhaul">Starting at $2,000</div>
               <p className="text-ds-night/70 leading-relaxed">
                 A full redesign complete with professionally crafted content to tell your unique story. 
                 Transform your entire digital identity with strategic messaging and stunning visuals.

@@ -7,17 +7,17 @@ export default function TeamSection() {
     <section id="team" className="py-20 bg-ds-lavender">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-ds-night mb-4" data-testid="text-team-title">Our Team</h2>
-          <p className="text-xl text-ds-night/70" data-testid="text-team-subtitle">Meet the passionate developers behind Daedastream</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-4" data-testid="text-team-title">Our Team</h2>
+          <p className="text-lg sm:text-xl text-ds-night/70" data-testid="text-team-subtitle">Meet the passionate developers behind Daedastream</p>
         </motion.div>
         
-        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 max-w-4xl mx-auto">
           {/* Louis Profile */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -25,12 +25,12 @@ export default function TeamSection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Card className="bg-white rounded-2xl p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-louis">
+            <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-louis">
               <CardContent className="p-0">
-                <div className="w-32 h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <User className="w-16 h-16 text-ds-azure" />
+                <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">
+                  <User className="w-12 h-12 sm:w-16 sm:h-16 text-ds-azure" />
                 </div>
-                <h3 className="text-2xl font-bold text-ds-night mb-2" data-testid="text-team-louis-name">Louis</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-ds-night mb-2" data-testid="text-team-louis-name">Louis</h3>
                 <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-louis-title">Lead Developer</p>
                 <p className="text-ds-night/70 leading-relaxed" data-testid="text-team-louis-bio">
                   With years of experience in web development, Louis specializes in creating elegant websites 
@@ -48,12 +48,12 @@ export default function TeamSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <Card className="bg-white rounded-2xl p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-leonardo">
+            <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-leonardo">
               <CardContent className="p-0">
-                <div className="w-32 h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <User className="w-16 h-16 text-ds-azure" />
+                <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">
+                  <User className="w-12 h-12 sm:w-16 sm:h-16 text-ds-azure" />
                 </div>
-                <h3 className="text-2xl font-bold text-ds-night mb-2" data-testid="text-team-leonardo-name">Leonardo</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-ds-night mb-2" data-testid="text-team-leonardo-name">Leonardo</h3>
                 <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-leonardo-title">Creative Director</p>
                 <p className="text-ds-night/70 leading-relaxed" data-testid="text-team-leonardo-bio">
                   Leonardo brings a unique blend of technical expertise and creative vision to every project. 

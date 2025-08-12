@@ -11,8 +11,8 @@ export default function ContactSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-ds-night mb-8" data-testid="text-contact-title">Let's Build Something Together</h2>
-          <p className="text-xl text-ds-night/70 mb-12" data-testid="text-contact-subtitle">Ready to transform your digital presence? Get in touch and let's discuss your project.</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6 sm:mb-8" data-testid="text-contact-title">Let's Build Something Together</h2>
+          <p className="text-lg sm:text-xl text-ds-night/70 mb-8 sm:mb-12" data-testid="text-contact-subtitle">Ready to transform your digital presence? Get in touch and let's discuss your project.</p>
           
           <div className="space-y-8">
             {/* Email Contact */}
@@ -20,7 +20,7 @@ export default function ContactSection() {
               <p className="text-lg text-ds-night/70 mb-4">Reach out to us directly:</p>
               <a 
                 href="mailto:hello@daedastream.com" 
-                className="text-2xl font-semibold text-ds-azure hover:text-ds-azure/80 transition-colors duration-200"
+                className="text-xl sm:text-2xl font-semibold text-ds-azure hover:text-ds-azure/80 transition-colors duration-200 break-all"
                 data-testid="link-email"
               >
                 hello@daedastream.com

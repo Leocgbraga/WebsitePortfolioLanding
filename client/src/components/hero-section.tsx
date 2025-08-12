@@ -14,20 +14,20 @@ export default function HeroSection() {
       {/* Animated Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-ds-azure/10 animate-float"></div>
-          <div className="absolute bottom-1/3 right-1/3 w-96 h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>
-          <div className="absolute top-1/2 right-1/4 w-48 h-48 rounded-full bg-ds-azure/5 animate-float-slow"></div>
+          <div className="absolute top-1/4 left-1/4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full bg-ds-azure/10 animate-float"></div>
+          <div className="absolute bottom-1/3 right-1/3 w-48 h-48 sm:w-64 sm:h-64 md:w-96 md:h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>
+          <div className="absolute top-1/2 right-1/4 w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-full bg-ds-azure/5 animate-float-slow"></div>
         </div>
       </div>
       
       <motion.div 
-        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto"
+        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <motion.h1 
-          className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-8 leading-tight tracking-tight"
+          className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -37,7 +37,7 @@ export default function HeroSection() {
         </motion.h1>
         
         <motion.h2 
-          className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-16 leading-relaxed"
+          className="text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-12 sm:mb-16 leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -47,14 +47,14 @@ export default function HeroSection() {
         </motion.h2>
         
         <motion.div 
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <Button
             onClick={() => scrollToSection("templates")}
-            className="bg-ds-azure text-white px-12 py-6 rounded-xl font-bold text-xl hover:bg-ds-azure/90 transition-all duration-300 transform hover:scale-110 shadow-2xl hover:shadow-3xl border-4 border-ds-azure"
+            className="w-full sm:w-auto bg-ds-azure text-white px-8 sm:px-12 py-4 sm:py-6 rounded-lg sm:rounded-xl font-bold text-lg sm:text-xl hover:bg-ds-azure/90 transition-all duration-300 transform hover:scale-105 sm:hover:scale-110 shadow-xl sm:shadow-2xl hover:shadow-2xl sm:hover:shadow-3xl border-2 sm:border-4 border-ds-azure"
             data-testid="button-view-work"
           >
             View Our Work
@@ -62,7 +62,7 @@ export default function HeroSection() {
           <Button
             onClick={() => scrollToSection("services")}
             variant="outline"
-            className="border-4 border-ds-azure text-ds-azure px-12 py-6 rounded-xl font-bold text-xl hover:bg-ds-azure hover:text-white transition-all duration-300 transform hover:scale-110 shadow-xl hover:shadow-2xl"
+            className="w-full sm:w-auto border-2 sm:border-4 border-ds-azure text-ds-azure px-8 sm:px-12 py-4 sm:py-6 rounded-lg sm:rounded-xl font-bold text-lg sm:text-xl hover:bg-ds-azure hover:text-white transition-all duration-300 transform hover:scale-105 sm:hover:scale-110 shadow-lg sm:shadow-xl hover:shadow-xl sm:hover:shadow-2xl"
             data-testid="button-our-services"
           >
             Our Services
