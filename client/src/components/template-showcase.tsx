@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -8,6 +8,8 @@ import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 export default function TemplateShowcase() {
   const [churchCarouselIndex, setChurchCarouselIndex] = useState(0);
   const [businessCarouselIndex, setBusinessCarouselIndex] = useState(0);
+  const churchTouchStart = useRef(0);
+  const businessTouchStart = useRef(0);
 
   const churchWebsites = [
     {
@@ -39,6 +41,42 @@ export default function TemplateShowcase() {
       description: "Technology-focused business solution"
     }
   ];
+
+  const handleTouchStart = (e: React.TouchEvent, type: 'church' | 'business') => {
+    const touchStart = e.touches[0].clientX;
+    if (type === 'church') {
+      churchTouchStart.current = touchStart;
+    } else {
+      businessTouchStart.current = touchStart;
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent, type: 'church' | 'business') => {
+    const touchEnd = e.changedTouches[0].clientX;
+    const touchStart = type === 'church' ? churchTouchStart.current : businessTouchStart.current;
+    const diff = touchStart - touchEnd;
+    const threshold = 50;
+
+    if (Math.abs(diff) > threshold) {
+      if (type === 'church') {
+        if (diff > 0) {
+          // Swipe left - next
+          setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Swipe right - previous
+          setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1);
+        }
+      } else {
+        if (diff > 0) {
+          // Swipe left - next
+          setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1);
+        } else {
+          // Swipe right - previous
+          setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1);
+        }
+      }
+    }
+  };
 
   return (
     <section id="templates" className="py-20 bg-ds-white">
@@ -85,7 +123,12 @@ export default function TemplateShowcase() {
                 <div className="relative">
                   <Card className="rounded-lg overflow-hidden shadow-xl">
                     <CardContent className="p-0">
-                      <div className="relative" style={{ height: "500px" }}>
+                      <div 
+                        className="relative" 
+                        style={{ height: "500px" }}
+                        onTouchStart={(e) => handleTouchStart(e, 'church')}
+                        onTouchEnd={(e) => handleTouchEnd(e, 'church')}
+                      >
                         <iframe 
                           src={churchWebsites[churchCarouselIndex].url}
                           className="w-full h-full border-0 pointer-events-none"
@@ -107,45 +150,43 @@ export default function TemplateShowcase() {
                             View Live Site
                           </Button>
                         </div>
-                      </div>
-                      <div className="p-6 bg-white">
-                        <div className="flex justify-between items-center mb-4">
-                          <div>
-                            <h4 className="text-xl font-semibold text-ds-night">{churchWebsites[churchCarouselIndex].title}</h4>
-                            <p className="text-ds-night/70">{churchWebsites[churchCarouselIndex].description}</p>
-                          </div>
+                        
+                        {/* Navigation Controls */}
+                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                          <Button
+                            onClick={() => setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1)}
+                            variant="ghost"
+                            size="sm"
+                            disabled={churchWebsites.length <= 1}
+                            data-testid="button-carousel-prev-church"
+                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </Button>
+                          
                           <div className="flex gap-2">
-                            <Button
-                              onClick={() => setChurchCarouselIndex(prev => prev === 0 ? churchWebsites.length - 1 : prev - 1)}
-                              variant="outline"
-                              size="sm"
-                              disabled={churchWebsites.length <= 1}
-                              data-testid="button-carousel-prev-church"
-                            >
-                              <ChevronLeft className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              onClick={() => setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1)}
-                              variant="outline"
-                              size="sm"
-                              disabled={churchWebsites.length <= 1}
-                              data-testid="button-carousel-next-church"
-                            >
-                              <ChevronRight className="w-4 h-4" />
-                            </Button>
+                            {churchWebsites.map((_, index) => (
+                              <button
+                                key={index}
+                                onClick={() => setChurchCarouselIndex(index)}
+                                className={`w-2 h-2 rounded-full transition-colors ${
+                                  index === churchCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
+                                }`}
+                                data-testid={`indicator-church-${index}`}
+                              />
+                            ))}
                           </div>
-                        </div>
-                        <div className="flex justify-center gap-2">
-                          {churchWebsites.map((_, index) => (
-                            <button
-                              key={index}
-                              onClick={() => setChurchCarouselIndex(index)}
-                              className={`w-3 h-3 rounded-full transition-colors ${
-                                index === churchCarouselIndex ? 'bg-ds-azure' : 'bg-gray-300'
-                              }`}
-                              data-testid={`indicator-church-${index}`}
-                            />
-                          ))}
+                          
+                          <Button
+                            onClick={() => setChurchCarouselIndex(prev => prev === churchWebsites.length - 1 ? 0 : prev + 1)}
+                            variant="ghost"
+                            size="sm"
+                            disabled={churchWebsites.length <= 1}
+                            data-testid="button-carousel-next-church"
+                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </Button>
                         </div>
                       </div>
                     </CardContent>
@@ -157,7 +198,12 @@ export default function TemplateShowcase() {
                 <div className="relative">
                   <Card className="rounded-lg overflow-hidden shadow-xl">
                     <CardContent className="p-0">
-                      <div className="relative" style={{ height: "500px" }}>
+                      <div 
+                        className="relative" 
+                        style={{ height: "500px" }}
+                        onTouchStart={(e) => handleTouchStart(e, 'business')}
+                        onTouchEnd={(e) => handleTouchEnd(e, 'business')}
+                      >
                         <iframe 
                           src={businessWebsites[businessCarouselIndex].url}
                           className="w-full h-full border-0 pointer-events-none"
@@ -179,45 +225,43 @@ export default function TemplateShowcase() {
                             View Live Site
                           </Button>
                         </div>
-                      </div>
-                      <div className="p-6 bg-white">
-                        <div className="flex justify-between items-center mb-4">
-                          <div>
-                            <h4 className="text-xl font-semibold text-ds-night">{businessWebsites[businessCarouselIndex].title}</h4>
-                            <p className="text-ds-night/70">{businessWebsites[businessCarouselIndex].description}</p>
-                          </div>
+                        
+                        {/* Navigation Controls */}
+                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                          <Button
+                            onClick={() => setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1)}
+                            variant="ghost"
+                            size="sm"
+                            disabled={businessWebsites.length <= 1}
+                            data-testid="button-carousel-prev-business"
+                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </Button>
+                          
                           <div className="flex gap-2">
-                            <Button
-                              onClick={() => setBusinessCarouselIndex(prev => prev === 0 ? businessWebsites.length - 1 : prev - 1)}
-                              variant="outline"
-                              size="sm"
-                              disabled={businessWebsites.length <= 1}
-                              data-testid="button-carousel-prev-business"
-                            >
-                              <ChevronLeft className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              onClick={() => setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1)}
-                              variant="outline"
-                              size="sm"
-                              disabled={businessWebsites.length <= 1}
-                              data-testid="button-carousel-next-business"
-                            >
-                              <ChevronRight className="w-4 h-4" />
-                            </Button>
+                            {businessWebsites.map((_, index) => (
+                              <button
+                                key={index}
+                                onClick={() => setBusinessCarouselIndex(index)}
+                                className={`w-2 h-2 rounded-full transition-colors ${
+                                  index === businessCarouselIndex ? 'bg-ds-azure' : 'bg-gray-400'
+                                }`}
+                                data-testid={`indicator-business-${index}`}
+                              />
+                            ))}
                           </div>
-                        </div>
-                        <div className="flex justify-center gap-2">
-                          {businessWebsites.map((_, index) => (
-                            <button
-                              key={index}
-                              onClick={() => setBusinessCarouselIndex(index)}
-                              className={`w-3 h-3 rounded-full transition-colors ${
-                                index === businessCarouselIndex ? 'bg-ds-azure' : 'bg-gray-300'
-                              }`}
-                              data-testid={`indicator-business-${index}`}
-                            />
-                          ))}
+                          
+                          <Button
+                            onClick={() => setBusinessCarouselIndex(prev => prev === businessWebsites.length - 1 ? 0 : prev + 1)}
+                            variant="ghost"
+                            size="sm"
+                            disabled={businessWebsites.length <= 1}
+                            data-testid="button-carousel-next-business"
+                            className="h-8 w-8 p-0 rounded-full hover:bg-ds-azure/10"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </Button>
                         </div>
                       </div>
                     </CardContent>
