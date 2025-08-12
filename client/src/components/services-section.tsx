@@ -74,8 +74,7 @@ export default function ServicesSection() {
           {/* Complete Overhaul Card */}
           <Card className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-2 border-ds-azure" data-testid="card-complete-overhaul">
             <CardHeader className="text-center mb-6 p-0">
-              <div className="inline-block bg-ds-azure text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">Most Popular</div>
-              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Complete Overhaul</CardTitle>
+              <CardTitle className="text-2xl font-bold text-ds-night mb-2">Built From Scratch</CardTitle>
               <div className="text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-overhaul">Starting at $2,000</div>
               <p className="text-ds-night/70 leading-relaxed">
                 A full redesign complete with professionally crafted content to tell your unique story. 
@@ -100,10 +99,7 @@ export default function ServicesSection() {
                   <Check className="text-ds-azure mr-3 w-5 h-5" />
                   Advanced functionality
                 </li>
-                <li className="flex items-center text-ds-night/80">
-                  <Check className="text-ds-azure mr-3 w-5 h-5" />
-                  Ongoing support included
-                </li>
+
               </ul>
               <Button 
                 className="w-full bg-ds-azure text-white py-3 rounded-lg font-semibold hover:bg-ds-azure/90 transition-colors duration-200"
