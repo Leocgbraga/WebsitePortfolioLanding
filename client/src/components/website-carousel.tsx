@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const WebsiteCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [preloadedFrames, setPreloadedFrames] = useState<Set<number>>(new Set());
 
   const websites = [
     {
@@ -63,6 +64,54 @@ const WebsiteCarousel = () => {
     setCurrentIndex(index);
   };
 
+  // Preload iframes when component mounts and as user navigates
+  useEffect(() => {
+    const preloadFrame = (index: number) => {
+      if (preloadedFrames.has(index)) return;
+      
+      const iframe = document.createElement('iframe');
+      iframe.src = websites[index].url;
+      iframe.style.display = 'none';
+      iframe.onload = () => {
+        setPreloadedFrames(prev => new Set(prev).add(index));
+        document.body.removeChild(iframe);
+      };
+      iframe.onerror = () => {
+        document.body.removeChild(iframe);
+      };
+      document.body.appendChild(iframe);
+    };
+
+    // Preload current and next 2 frames
+    const framesToPreload = [
+      currentIndex,
+      (currentIndex + 1) % websites.length,
+      (currentIndex + 2) % websites.length
+    ];
+    
+    framesToPreload.forEach(index => preloadFrame(index));
+  }, [currentIndex, websites.length, preloadedFrames]);
+
+  // Initial preloading on component mount
+  useEffect(() => {
+    // Start preloading first 3 iframes immediately
+    [0, 1, 2].forEach(index => {
+      if (index < websites.length) {
+        const iframe = document.createElement('iframe');
+        iframe.src = websites[index].url;
+        iframe.style.display = 'none';
+        iframe.onload = () => {
+          setPreloadedFrames(prev => new Set(prev).add(index));
+          document.body.removeChild(iframe);
+        };
+        iframe.onerror = () => {
+          document.body.removeChild(iframe);
+        };
+        document.body.appendChild(iframe);
+      }
+    });
+  }, []);
+
   // Auto-advance carousel every 8 seconds
   useEffect(() => {
     const interval = setInterval(nextSlide, 8000);
@@ -78,10 +127,14 @@ const WebsiteCarousel = () => {
     setIsLoading(false);
   };
 
-  // Reset loading when index changes
+  // Reset loading when index changes, but check if preloaded
   useEffect(() => {
-    setIsLoading(true);
-  }, [currentIndex]);
+    if (preloadedFrames.has(currentIndex)) {
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+  }, [currentIndex, preloadedFrames]);
 
   return (
     <section id="past-work" className="py-16 sm:py-20 lg:py-24 bg-ds-lavender/30">
