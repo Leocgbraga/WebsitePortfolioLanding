@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 export default function TemplateShowcase() {
   const [organizationIndex, setOrganizationIndex] = useState(0);
   const [businessIndex, setBusinessIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState("organizations");
 
 
 
@@ -39,11 +40,29 @@ export default function TemplateShowcase() {
       url: "https://aerocell.replit.app",
       title: "Aerocell",
       description: "Technology-focused business solution"
+    },
+    {
+      url: "https://nai-wireless-landing-7s9hcqhq5z.replit.app",
+      title: "NAI Wireless",
+      description: "Professional wireless technology services"
+    },
+    {
+      url: "https://www.playordraw.com",
+      title: "Play or Draw",
+      description: "Interactive gaming platform"
     }
   ];
 
   const nextOrganization = () => {
-    setOrganizationIndex(prev => prev === organizationWebsites.length - 1 ? 0 : prev + 1);
+    setOrganizationIndex(prev => {
+      if (prev === organizationWebsites.length - 1) {
+        // Switch to businesses tab when reaching the end
+        setActiveTab("businesses");
+        setBusinessIndex(0);
+        return 0;
+      }
+      return prev + 1;
+    });
   };
 
   const prevOrganization = () => {
@@ -92,7 +111,7 @@ export default function TemplateShowcase() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <Tabs defaultValue="organizations" className="bg-white rounded-2xl shadow-xl overflow-hidden">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="bg-white rounded-2xl shadow-xl overflow-hidden">
             <TabsList className="w-full h-auto p-0 bg-transparent border-b border-gray-200 rounded-none">
               <TabsTrigger 
                 value="organizations" 
@@ -127,6 +146,8 @@ export default function TemplateShowcase() {
                           }`}
                           title={website.title}
                           loading="eager"
+                          sandbox="allow-same-origin allow-scripts allow-forms allow-navigation allow-top-navigation"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         />
                       ))}
                       
@@ -208,6 +229,8 @@ export default function TemplateShowcase() {
                           }`}
                           title={website.title}
                           loading="eager"
+                          sandbox="allow-same-origin allow-scripts allow-forms allow-navigation allow-top-navigation"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         />
                       ))}
                       

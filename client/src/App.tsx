@@ -24,7 +24,9 @@ function App() {
       "https://sacred-harbor-7s9hcqhq5z.replit.app",
       "https://churchtemplate-2-simpler-7s9hcqhq5z.replit.app",
       "https://ellaryandoula.com",
-      "https://aerocell.replit.app"
+      "https://aerocell.replit.app",
+      "https://nai-wireless-landing-7s9hcqhq5z.replit.app",
+      "https://www.playordraw.com"
     ];
 
     // Create hidden preload container immediately
@@ -48,6 +50,8 @@ function App() {
       iframe.style.border = 'none';
       iframe.loading = 'eager';
       iframe.setAttribute('id', `preload-${index}`);
+      iframe.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-forms allow-navigation allow-top-navigation');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
       preloadContainer.appendChild(iframe);
     });
 
