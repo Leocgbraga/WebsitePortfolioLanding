@@ -115,9 +115,10 @@ const WebsiteCarousel = () => {
 
           {/* Iframe Container with Navigation Arrows */}
           <div 
-            className="relative bg-gray-50" 
+            className="relative bg-gray-50 cursor-pointer" 
             style={{ height: '600px', overflow: 'hidden' }} 
             data-testid="carousel-iframe-container"
+            onClick={() => window.open(websites[currentIndex].url, '_blank')}
           >
             <AnimatePresence mode="wait">
               {isLoading && (
@@ -155,9 +156,25 @@ const WebsiteCarousel = () => {
               scrolling="no"
             />
 
+            {/* View Live Button - Top Right Corner */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                window.open(websites[currentIndex].url, '_blank');
+              }}
+              className="absolute top-4 right-4 bg-ds-azure text-white px-4 py-2 rounded-lg shadow-lg hover:bg-ds-azure/90 transition-all duration-300 hover:scale-105 z-40 flex items-center gap-2"
+              data-testid="button-view-live"
+            >
+              <span className="text-sm font-medium">View Live</span>
+              <ExternalLink size={16} />
+            </button>
+
             {/* Navigation Arrows - positioned within iframe container */}
             <button
-              onClick={prevSlide}
+              onClick={(e) => {
+                e.stopPropagation();
+                prevSlide();
+              }}
               className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
               aria-label="Previous website"
               data-testid="button-prev-slide"
@@ -166,7 +183,10 @@ const WebsiteCarousel = () => {
             </button>
 
             <button
-              onClick={nextSlide}
+              onClick={(e) => {
+                e.stopPropagation();
+                nextSlide();
+              }}
               className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl border border-ds-lavender/20 z-30"
               aria-label="Next website"
               data-testid="button-next-slide"
