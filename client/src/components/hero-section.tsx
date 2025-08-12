@@ -4,19 +4,20 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export default function HeroSection() {
-  const [scrollY, setScrollY] = useState(0);
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
+    const handleScroll = () => {
+      if (window.scrollY > 50 && !hasScrolled) {
+        setHasScrolled(true);
+      } else if (window.scrollY <= 10 && hasScrolled) {
+        setHasScrolled(false);
+      }
+    };
+    
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Calculate animation values based on scroll
-  const scrollProgress = Math.min(scrollY / (window.innerHeight * 0.8), 1);
-  const opacity = 1 - scrollProgress;
-  const translateY = scrollY * 0.5;
-  const scale = 1 - scrollProgress * 0.1;
+  }, [hasScrolled]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -26,34 +27,48 @@ export default function HeroSection() {
   };
 
   return (
-    <section 
+    <motion.section 
       id="hero" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient transition-all duration-300 ease-out"
-      style={{
-        transform: `translateY(${translateY}px) scale(${scale})`,
-        opacity: opacity,
+      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient"
+      animate={{
+        opacity: hasScrolled ? 0 : 1,
+        scale: hasScrolled ? 0.95 : 1,
+        y: hasScrolled ? -100 : 0,
+      }}
+      transition={{
+        duration: 1.2,
+        ease: [0.25, 0.46, 0.45, 0.94]
       }}
     >
       {/* Animated Background */}
-      <div className="absolute inset-0 z-0">
-        <div 
-          className="absolute inset-0 opacity-30 transition-opacity duration-300"
-          style={{ opacity: opacity * 0.3 }}
-        >
+      <motion.div 
+        className="absolute inset-0 z-0"
+        animate={{
+          opacity: hasScrolled ? 0 : 0.3,
+        }}
+        transition={{
+          duration: 1.0,
+          ease: "easeOut"
+        }}
+      >
+        <div className="absolute inset-0">
           <div className="absolute top-1/4 left-1/4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full bg-ds-azure/10 animate-float"></div>
           <div className="absolute bottom-1/3 right-1/3 w-48 h-48 sm:w-64 sm:h-64 md:w-96 md:h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>
           <div className="absolute top-1/2 right-1/4 w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-full bg-ds-azure/5 animate-float-slow"></div>
         </div>
-      </div>
+      </motion.div>
       
       <motion.div 
-        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full transition-all duration-300 ease-out"
+        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        style={{
-          transform: `translateY(${scrollY * 0.2}px)`,
-          opacity: opacity,
+        animate={{ 
+          opacity: hasScrolled ? 0 : 1, 
+          y: hasScrolled ? -50 : 0 
+        }}
+        transition={{ 
+          duration: hasScrolled ? 1.0 : 0.8, 
+          ease: hasScrolled ? "easeOut" : "easeOut",
+          delay: hasScrolled ? 0 : 0
         }}
       >
         <motion.h1 
@@ -104,9 +119,15 @@ export default function HeroSection() {
       <motion.div 
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
         initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1.2 }}
-        style={{ opacity: opacity * 0.8 }}
+        animate={{ 
+          opacity: hasScrolled ? 0 : 1, 
+          y: hasScrolled ? -30 : 0 
+        }}
+        transition={{ 
+          duration: hasScrolled ? 0.8 : 0.8, 
+          delay: hasScrolled ? 0 : 1.2,
+          ease: "easeOut"
+        }}
       >
         <button
           onClick={() => scrollToSection("about")}
@@ -126,6 +147,6 @@ export default function HeroSection() {
           </motion.div>
         </button>
       </motion.div>
-    </section>
+    </motion.section>
   );
 }
