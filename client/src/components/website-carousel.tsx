@@ -111,27 +111,7 @@ const WebsiteCarousel = () => {
           viewport={{ once: true }}
         >
           
-          {/* Website Info Bar */}
-          <div className="bg-ds-lavender/20 px-6 py-4 border-b border-ds-lavender/30 flex items-center justify-between" data-testid="carousel-info-bar">
-            <div className="website-info">
-              <h3 className="font-bold text-lg sm:text-xl text-ds-night" data-testid="text-website-title">
-                {websites[currentIndex].title}
-              </h3>
-              <span className="text-sm sm:text-base text-ds-night/60 font-medium" data-testid="text-website-category">
-                {websites[currentIndex].category}
-              </span>
-            </div>
-            <a 
-              href={websites[currentIndex].url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-ds-azure hover:text-ds-azure/80 transition-colors duration-300 bg-white px-4 py-2 rounded-lg shadow-sm hover:shadow-md"
-              data-testid="link-view-live"
-            >
-              <span className="text-sm sm:text-base font-medium">View Live</span>
-              <ExternalLink size={16} />
-            </a>
-          </div>
+
 
           {/* Iframe Container with Navigation Arrows */}
           <div className="relative bg-gray-50" style={{ height: '600px' }} data-testid="carousel-iframe-container">
@@ -210,48 +190,7 @@ const WebsiteCarousel = () => {
           ))}
         </motion.div>
 
-        {/* Website Grid Preview */}
-        <motion.div 
-          className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-          data-testid="website-grid"
-        >
-          {websites.map((website, index) => (
-            <motion.div
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 border-2 ${
-                index === currentIndex 
-                  ? 'border-ds-azure ring-4 ring-ds-azure/20' 
-                  : 'border-transparent hover:border-ds-lavender/50'
-              }`}
-              whileHover={{ y: -5 }}
-              data-testid={`grid-item-${index}`}
-            >
-              <div className="p-4">
-                <h4 className="font-bold text-sm mb-1 text-ds-night" data-testid={`grid-title-${index}`}>
-                  {website.title}
-                </h4>
-                <p className="text-xs text-ds-night/60 mb-3 font-medium" data-testid={`grid-category-${index}`}>
-                  {website.category}
-                </p>
-                <div className="aspect-video bg-gradient-to-br from-ds-lavender/10 to-ds-azure/10 rounded-lg overflow-hidden">
-                  <iframe
-                    src={website.url}
-                    title={website.title}
-                    className="w-full h-full border-none pointer-events-none scale-50 origin-top-left"
-                    style={{ width: '200%', height: '200%', overflow: 'hidden' }}
-                    sandbox="allow-scripts allow-same-origin"
-                    data-testid={`grid-iframe-${index}`}
-                  />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+
       </div>
     </section>
   );
