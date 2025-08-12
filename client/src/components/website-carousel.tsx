@@ -46,70 +46,69 @@ const WebsiteCarousel = () => {
   ];
 
   const nextSlide = () => {
-    setIsLoading(true);
-    setCurrentIndex((prevIndex) => 
-      prevIndex === websites.length - 1 ? 0 : prevIndex + 1
-    );
+    const nextIndex = currentIndex === websites.length - 1 ? 0 : currentIndex + 1;
+    // Only show loading if iframe is not preloaded
+    if (!preloadedFrames.has(nextIndex)) {
+      setIsLoading(true);
+    }
+    setCurrentIndex(nextIndex);
   };
 
   const prevSlide = () => {
-    setIsLoading(true);
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? websites.length - 1 : prevIndex - 1
-    );
+    const prevIndex = currentIndex === 0 ? websites.length - 1 : currentIndex - 1;
+    // Only show loading if iframe is not preloaded
+    if (!preloadedFrames.has(prevIndex)) {
+      setIsLoading(true);
+    }
+    setCurrentIndex(prevIndex);
   };
 
   const goToSlide = (index: number) => {
-    setIsLoading(true);
+    // Only show loading if iframe is not preloaded
+    if (!preloadedFrames.has(index)) {
+      setIsLoading(true);
+    }
     setCurrentIndex(index);
   };
 
-  // Preload iframes when component mounts and as user navigates
+  // Preload ALL iframes immediately when component mounts
   useEffect(() => {
-    const preloadFrame = (index: number) => {
-      if (preloadedFrames.has(index)) return;
-      
-      const iframe = document.createElement('iframe');
-      iframe.src = websites[index].url;
-      iframe.style.display = 'none';
-      iframe.onload = () => {
-        setPreloadedFrames(prev => new Set(prev).add(index));
-        document.body.removeChild(iframe);
-      };
-      iframe.onerror = () => {
-        document.body.removeChild(iframe);
-      };
-      document.body.appendChild(iframe);
-    };
-
-    // Preload current and next 2 frames
-    const framesToPreload = [
-      currentIndex,
-      (currentIndex + 1) % websites.length,
-      (currentIndex + 2) % websites.length
-    ];
-    
-    framesToPreload.forEach(index => preloadFrame(index));
-  }, [currentIndex, websites.length, preloadedFrames]);
-
-  // Initial preloading on component mount
-  useEffect(() => {
-    // Start preloading first 3 iframes immediately
-    [0, 1, 2].forEach(index => {
-      if (index < websites.length) {
+    const preloadAllFrames = () => {
+      websites.forEach((website, index) => {
+        // Create hidden iframe for preloading
         const iframe = document.createElement('iframe');
-        iframe.src = websites[index].url;
-        iframe.style.display = 'none';
+        iframe.src = website.url;
+        iframe.style.cssText = `
+          position: absolute;
+          left: -9999px;
+          top: -9999px;
+          width: 1px;
+          height: 1px;
+          opacity: 0;
+          pointer-events: none;
+        `;
         iframe.onload = () => {
+          console.log(`Preloaded iframe ${index}: ${website.name}`);
           setPreloadedFrames(prev => new Set(prev).add(index));
-          document.body.removeChild(iframe);
+          // Keep the iframe in DOM for caching but make it invisible
         };
         iframe.onerror = () => {
-          document.body.removeChild(iframe);
+          console.warn(`Failed to preload iframe ${index}: ${website.name}`);
         };
+        
+        // Add to document for preloading
         document.body.appendChild(iframe);
-      }
-    });
+      });
+    };
+
+    // Start preloading immediately
+    preloadAllFrames();
+    
+    // Cleanup function to remove preload iframes when component unmounts
+    return () => {
+      const preloadIframes = document.querySelectorAll('iframe[style*="left: -9999px"]');
+      preloadIframes.forEach(iframe => iframe.remove());
+    };
   }, []);
 
   // Auto-advance carousel every 8 seconds
@@ -130,9 +129,16 @@ const WebsiteCarousel = () => {
   // Reset loading when index changes, but check if preloaded
   useEffect(() => {
     if (preloadedFrames.has(currentIndex)) {
+      // If iframe is preloaded, show it immediately
       setIsLoading(false);
     } else {
+      // If not preloaded yet, show loading state briefly
       setIsLoading(true);
+      // Set a timeout to hide loading after 2 seconds max
+      const timeout = setTimeout(() => {
+        setIsLoading(false);
+      }, 2000);
+      return () => clearTimeout(timeout);
     }
   }, [currentIndex, preloadedFrames]);
 
