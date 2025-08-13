@@ -1,0 +1,154 @@
+Here's a comprehensive prompt for Replit with context about your current hero section:
+
+---
+
+**PROJECT BRIEF: Interactive Particle Field Background for Daedastream Hero Section**
+
+You are tasked with replacing the current floating circle background elements with a sophisticated particle field animation for a San Diego-based web development agency's hero section.
+
+**CURRENT HERO SECTION ANALYSIS:**
+
+**Existing Structure:**
+- React component using Framer Motion for animations
+- Full-screen hero section (`min-h-screen`) with centered content
+- Current background: Three animated floating circles with different sizes and opacity levels
+- Brand colors in use: `ds-azure` (primary blue) and `ds-lavender` (secondary)
+- Gradient background class: `hero-gradient`
+- Z-index layering: background at z-0, content at z-10, scroll indicator at z-20
+
+**Current Background Elements to Replace:**
+```jsx
+// These floating circles need to be replaced with particle field
+<div className="absolute inset-0 z-0 opacity-30">
+  <div className="absolute top-1/4 left-1/4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full bg-ds-azure/10 animate-float"></div>
+  <div className="absolute bottom-1/3 right-1/3 w-48 h-48 sm:w-64 sm:h-64 md:w-96 md:h-96 rounded-full bg-ds-lavender/20 animate-float-delayed"></div>
+  <div className="absolute top-1/2 right-1/4 w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-full bg-ds-azure/5 animate-float-slow"></div>
+</div>
+```
+
+**Content That Must Remain Visible:**
+- Main heading: Large text about "Custom website design, based in San Diego"
+- Subheading: "End-to-end custom solutions by Daedastream" 
+- Two call-to-action buttons: "View Past Work" and "Our Services"
+- Scroll indicator at bottom with animated chevron
+
+**PARTICLE FIELD IMPLEMENTATION REQUIREMENTS:**
+
+**Integration Approach:**
+Create a new React component `ParticleField` that will be imported and used instead of the current floating circles. The component should:
+
+```jsx
+// Replace the current background div with:
+<ParticleField className="absolute inset-0 z-0" />
+```
+
+**Particle Field Specifications:**
+
+**Visual Design:**
+- Use existing brand colors: `ds-azure` and `ds-lavender` at 8-15% opacity
+- 120-180 particles total (responsive scaling)
+- Particle sizes: 2-4px diameter with slight variations
+- Blend harmoniously with existing `hero-gradient` background
+
+**Mouse Interaction System:**
+```javascript
+// Core parameters for the particle system:
+const PARTICLE_CONFIG = {
+  count: 150,
+  mouseRadius: 180,
+  connectionDistance: 70,
+  baseSpeed: 0.3,
+  attractionStrength: 0.02,
+  colors: {
+    primary: 'rgba(59, 130, 246, 0.12)', // ds-azure equivalent
+    secondary: 'rgba(167, 139, 250, 0.08)', // ds-lavender equivalent
+  }
+};
+```
+
+**React Component Structure:**
+```jsx
+import { useEffect, useRef, useState } from 'react';
+
+interface ParticleFieldProps {
+  className?: string;
+}
+
+export const ParticleField: React.FC<ParticleFieldProps> = ({ className }) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Implementation here
+};
+```
+
+**Responsive Behavior:**
+- **Desktop (lg+)**: Full 150 particles with all interactions
+- **Tablet (md)**: 100 particles, simplified connections
+- **Mobile (sm and below)**: 60 particles, touch-optimized interactions
+- **Reduced Motion**: Honor `prefers-reduced-motion` - show static particles only
+
+**Performance Requirements:**
+- Must maintain 60fps on mid-range devices
+- Use `requestAnimationFrame` for smooth animation
+- Implement efficient distance calculations
+- Canvas should resize properly with window changes
+
+**Z-Index and Layering:**
+- Particle canvas: `z-index: 0` (same as current background)
+- Must not interfere with existing content at `z-index: 10+`
+- Should work seamlessly with existing Framer Motion animations
+
+**Accessibility Considerations:**
+```css
+/* Include in component styles */
+@media (prefers-reduced-motion: reduce) {
+  /* Show static particles only */
+}
+
+/* Ensure no interference with screen readers */
+canvas {
+  pointer-events: none;
+}
+```
+
+**Mouse Interaction Details:**
+- **Primary**: Gentle attraction effect within 180px radius
+- **Secondary**: Subtle connection lines between nearby particles
+- **Tertiary**: Soft ripple effect on mouse movement
+- **Smooth Transitions**: All movements use easing, no jarring animations
+
+**Color Integration:**
+- Extract and match existing Tailwind CSS custom colors
+- Primary particles: `ds-azure` at 12% opacity
+- Secondary particles: `ds-lavender` at 8% opacity  
+- Connection lines: `ds-azure` at 6% opacity
+- Ensure contrast doesn't interfere with text readability
+
+**Technical Implementation Notes:**
+1. Create particle class with position, velocity, and interaction state
+2. Implement smooth mouse position tracking with interpolation
+3. Add efficient collision detection for connection lines
+4. Include proper canvas cleanup on component unmount
+5. Handle window resize events for responsive behavior
+
+**Testing Requirements:**
+- Verify text remains fully readable over particle animation
+- Test performance on various devices and browsers
+- Ensure mobile touch interactions work smoothly
+- Confirm no interference with existing scroll behavior
+- Validate accessibility compliance
+
+**Professional Context:**
+This is for Daedastream, a San Diego web development agency targeting churches and small businesses. The particle field should:
+- Demonstrate technical sophistication without being overwhelming
+- Maintain professional, trustworthy appearance
+- Support the "custom solutions" messaging through dynamic, interactive elements
+- Be impressive enough to showcase development capabilities
+
+**Deliverables:**
+1. Complete `ParticleField` React component with TypeScript
+2. Proper integration instructions for the existing hero section
+3. Performance optimization and error handling
+4. Responsive design implementation
+5. Accessibility compliance measures
+
+Generate the complete implementation that seamlessly replaces the current floating circles while enhancing the overall hero section experience.
