@@ -1,0 +1,54 @@
+Act as a senior frontend developer specializing in high-performance animations and user experience. Your task is to audit my entire Replit project for common animation and transition issues. Apply safe, non-breaking fixes directly. For complex issues that require a developer's judgment, add detailed comments in the code explaining the problem and suggesting a fix.
+
+**1. CSS Performance Audit:**
+
+  * **Objective:** Find animations that cause poor performance by triggering browser layout recalculations.
+  * **Action:**
+      * Scan all `.css`, `.scss`, and `.less` files.
+      * Look for `transition` or `animation` rules that target layout-triggering properties like `top`, `left`, `right`, `bottom`, `margin`, `width`, or `height`.
+      * **Do not change the code.** Instead, add a CSS comment directly above the rule explaining the issue and suggesting the fix.
+      * **Example Comment:** `/* PERFORMANCE WARNING: Animating 'left' causes layout recalculations (reflow), which can be slow and janky. For smoother, GPU-accelerated animation, consider refactoring to use 'transform: translateX()'. */`
+
+**2. User Experience & Accessibility Audit:**
+
+  * **Objective:** Address common UX complaints and add accessibility for motion.
+
+  * **Actions:**
+
+      * **Check Animation Speed:** Scan all CSS files for `transition-duration` or `animation-duration`. If you find a duration longer than `0.5s` (or `500ms`), add a comment above it like this: `/* UX NOTE: This animation duration is >0.5s, which can feel sluggish to users. Consider shortening it for a snappier interface. */`
+      * **Implement Reduced Motion:** Check if a `@media (prefers-reduced-motion: reduce)` media query block exists in any stylesheet. If one does not exist, append the following boilerplate code to the end of the project's main stylesheet (e.g., `style.css`). This is a direct, safe addition.
+
+    <!-- end list -->
+
+    ```css
+    /*
+     ACCESSIBILITY: Boilerplate for users who prefer reduced motion.
+     Add rules here to disable or tone down animations and transitions.
+     This ensures a better experience for users sensitive to motion.
+    */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    ```
+
+**3. JavaScript Animation Audit:**
+
+  * **Objective:** Identify outdated or inefficient JavaScript animation techniques.
+  * **Actions:**
+      * Scan all `.js` files.
+      * If you find `setInterval()` or `setTimeout()` being used inside a function that repeatedly modifies an element's style properties, add a comment above it: `/* PERFORMANCE WARNING: Using setInterval/setTimeout for animations is not synchronized with the browser's rendering cycle and can cause stutter. For smooth animations, please refactor this logic to use a 'window.requestAnimationFrame()' loop. */`
+      * If you find instances of jQuery's `.animate()` method, add this comment above it: `/* REFACTOR NOTE: jQuery.animate() often animates layout properties like 'top' or 'height' and can be less performant than modern CSS-based approaches. Consider replacing this with a CSS class toggle that applies a 'transform' or 'opacity' transition. */`
+
+**4. Final Report:**
+
+  * After completing all checks and actions, create a new file in the root directory named `ANIMATION_AUDIT.md`.
+  * In this file, provide a clear, bulleted list of:
+      * Every direct change you made (e.g., "Added `prefers-reduced-motion` block to `style.css`").
+      * A summary of all the warning/suggestion comments you added to the code and in which files they are located.
