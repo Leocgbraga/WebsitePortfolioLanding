@@ -104,7 +104,7 @@ export const useCarousel = ({
   const lastAutoAdvanceTime = useRef<number>(0);
   const componentMountTime = useRef<number>(Date.now());
 
-  // Cleanup function
+  // Cleanup function (removed from dependencies to prevent re-mounting)
   const cleanup = useCallback(() => {
     // Clear all timeouts
     state.loadingTimeouts.forEach(timeout => clearTimeout(timeout));
@@ -121,9 +121,7 @@ export const useCarousel = ({
       }
     });
     preloadedIframesRef.current = [];
-    
-    dispatch({ type: 'RESET' });
-  }, [state.loadingTimeouts, state.autoAdvanceId]);
+  }, []);
 
   // Enhanced navigation with loading state management
   const navigateToIndex = useCallback((
@@ -309,9 +307,25 @@ export const useCarousel = ({
       }
     });
 
-    // Cleanup on unmount
-    return cleanup;
-  }, [websites, state.currentIndex, cleanup]);
+    // Cleanup on unmount only
+    return () => {
+      // Clear all timeouts
+      state.loadingTimeouts.forEach(timeout => clearTimeout(timeout));
+      
+      // Cancel auto-advance animation frame
+      if (state.autoAdvanceId) {
+        cancelAnimationFrame(state.autoAdvanceId);
+      }
+      
+      // Remove preloaded iframes
+      preloadedIframesRef.current.forEach(iframe => {
+        if (iframe.parentNode) {
+          iframe.parentNode.removeChild(iframe);
+        }
+      });
+      preloadedIframesRef.current = [];
+    };
+  }, [websites]);
 
   // Optimized auto-advance using requestAnimationFrame
   useEffect(() => {
