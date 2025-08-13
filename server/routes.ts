@@ -24,9 +24,25 @@ const logEntrySchema = z.object({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Health check endpoint
+  // Lightweight health check endpoint for uptime monitoring
   app.get("/api/health", (req, res) => {
-    logger.info('HealthCheck', 'Health check requested', { 
+    // Minimal logging for health checks to reduce noise
+    if (req.get('User-Agent')?.includes('monitor') || req.get('User-Agent')?.includes('uptimerobot')) {
+      // Skip logging for monitoring services
+    } else {
+      logger.info('HealthCheck', 'Health check requested', { 
+        ip: req.ip,
+        userAgent: req.get('User-Agent')
+      });
+    }
+    
+    // Simple, lightweight response - no DB or I/O operations
+    res.json({ status: "ok" });
+  });
+
+  // More detailed status endpoint for debugging
+  app.get("/api/status", (req, res) => {
+    logger.info('StatusCheck', 'Status check requested', { 
       ip: req.ip,
       userAgent: req.get('User-Agent')
     });
@@ -35,7 +51,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       status: 'healthy', 
       timestamp: new Date().toISOString(),
       version: process.env.npm_package_version || '1.0.0',
-      environment: process.env.NODE_ENV || 'development'
+      environment: process.env.NODE_ENV || 'development',
+      uptime: process.uptime(),
+      memory: process.memoryUsage()
     });
   });
 

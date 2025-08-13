@@ -1,0 +1,59 @@
+Act as a senior web performance engineer. Your task is to audit my entire Replit project for common performance bottlenecks and apply fixes directly to the code. Follow these steps methodically. Do not ask for permission for each step; apply the fixes and then report on them at the end.
+
+1. Frontend Asset Audit & Optimization:
+
+Images:
+
+Scan all directories for image files (.png, .jpg, .jpeg).
+
+For each image, check if it is larger than 250KB or has a dimension greater than 2048px.
+
+If it is, create a web-optimized copy in a new /static/images/optimized directory. Convert PNGs to JPEGs if they don't require transparency. Compress all optimized images to ~80% quality and resize them to a maximum width of 1920px.
+
+Finally, search through all .html, .css, and .js files and update the image paths to point to the new, optimized versions.
+
+CSS:
+
+Identify all .css files linked in the HTML.
+
+If there are multiple CSS files, combine them into a single bundle.style.css file.
+
+Check if the CSS is minified. If it is not, create a minified version (e.g., bundle.style.min.css).
+
+Update all HTML <link> tags to point to the single, minified CSS file.
+
+JavaScript:
+
+Identify all .js files linked in the HTML.
+
+Check if they are already bundled and minified (e.g., a single app.bundle.min.js).
+
+If they are not, combine all application-specific scripts into a single app.bundle.js and then create a minified version, app.bundle.min.js. Do not bundle external libraries loaded from a CDN.
+
+Update all HTML <script> tags to point to the new, single, minified JS file.
+
+2. Backend & Server Health Check:
+
+Health Check Endpoint:
+
+Analyze my server file (e.g., main.py, index.js, server.js).
+
+Check if a simple, lightweight health check endpoint (e.g., /health, /status, /ping) already exists.
+
+If it does not, create one. This endpoint must not perform any database or heavy I/O operations. It should simply return a 200 OK status with a small JSON payload like {"status": "ok"}. This is for use with external uptime monitoring services.
+
+Database N+1 Query Check:
+
+Review files that contain database queries (using ORMs like SQLAlchemy, Prisma, etc.).
+
+Look for the common N+1 anti-pattern: a database query being executed inside a for loop.
+
+If you find a clear instance, do not change the code, but add a detailed comment directly above the loop explaining the problem and suggesting a fix using eager loading (e.g., selectinload for SQLAlchemy or include for Prisma).
+
+3. Environment Configuration:
+
+.replit File:
+
+Examine the .replit file. Look at the run command.
+
+If the run command includes a redundant package installation step (like npm install && node index.js or pip install -r requirements.txt && python main.py), remove the installation part, as Replit's Universal Package Manager handles this automatically before the run command is executed. The command should just be node index.js or python main.py.
