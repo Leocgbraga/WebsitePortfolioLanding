@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
-import { User } from "lucide-react";
+import louisImage from "@assets/1719714942408_1755108131138.jpeg";
+import leonardoImage from "@assets/1753645713921_1755108131138.jpeg";
 
 export default function TeamSection() {
   return (
@@ -28,8 +29,12 @@ export default function TeamSection() {
             {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
             <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-louis">
               <CardContent className="p-0">
-                <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">
-                  <User className="w-12 h-12 sm:w-16 sm:h-16 text-ds-azure" />
+                <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6">
+                  <img 
+                    src={louisImage} 
+                    alt="Louis - Lead Developer" 
+                    className="w-full h-full object-cover rounded-full shadow-lg border-4 border-white"
+                  />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-ds-night mb-2" data-testid="text-team-louis-name">Louis</h3>
                 <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-louis-title">Lead Developer</p>
@@ -52,8 +57,12 @@ export default function TeamSection() {
             {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
             <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-leonardo">
               <CardContent className="p-0">
-                <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">
-                  <User className="w-12 h-12 sm:w-16 sm:h-16 text-ds-azure" />
+                <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6">
+                  <img 
+                    src={leonardoImage} 
+                    alt="Leonardo - Creative Director" 
+                    className="w-full h-full object-cover rounded-full shadow-lg border-4 border-white"
+                  />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-ds-night mb-2" data-testid="text-team-leonardo-name">Leonardo</h3>
                 <p className="text-ds-azure font-semibold mb-4" data-testid="text-team-leonardo-title">Creative Director</p>
