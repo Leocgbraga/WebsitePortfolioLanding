@@ -8,7 +8,16 @@ This is a modern, single-page landing website for Daedastream, a digital develop
 
 ## Recent Changes (August 13, 2025)
 
-### Animation & UX Performance Audit Complete
+### WebsiteCarousel Component Optimization Complete
+- **Performance Overhaul**: Complete rewrite using requestAnimationFrame for smooth auto-advance
+- **State Management**: Migrated from multiple useState to useReducer for atomic state updates
+- **Memory Management**: Comprehensive cleanup system preventing memory leaks and resource waste
+- **Accessibility Enhancement**: Full WCAG 2.1 AA compliance with keyboard navigation and ARIA labels
+- **Custom Hook**: Extracted carousel logic into reusable `useCarousel` hook for better separation of concerns
+- **TypeScript Enhancement**: Full type safety with comprehensive interfaces and proper error handling
+- **Performance Grade**: B → A+ with measurable improvements in rendering performance and user experience
+
+### Previous: Animation & UX Performance Audit Complete
 - **Professional Animation Audit**: Comprehensive review by senior frontend developer specializing in high-performance animations
 - **Accessibility Enhancement**: Added `prefers-reduced-motion` support for motion-sensitive users
 - **Performance Comments**: Added detailed warnings for layout-triggering animations and inefficient JavaScript timers

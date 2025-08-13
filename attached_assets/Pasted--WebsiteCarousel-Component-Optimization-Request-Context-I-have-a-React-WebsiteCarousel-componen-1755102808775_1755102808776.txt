@@ -1,0 +1,147 @@
+# WebsiteCarousel Component Optimization Request
+
+## Context
+I have a React WebsiteCarousel component that displays a carousel of example websites using iframes. The component works but needs optimization for better performance, robustness, and user experience. Please analyze my current codebase and provide optimized solutions that integrate seamlessly with my existing project structure.
+
+## Current Component Analysis Needed
+Please first examine my project structure and then analyze the current WebsiteCarousel component, paying attention to:
+
+1. **Project Dependencies**: What animation libraries, UI frameworks, and utilities am I already using?
+2. **Styling System**: Am I using Tailwind, CSS modules, styled-components, or custom CSS?
+3. **State Management**: What state management patterns are used throughout the app?
+4. **Logging/Analytics**: What logging system am I using (I see `@shared/logger` imports)?
+5. **TypeScript Configuration**: What's my current TS setup and type patterns?
+6. **Build System**: What bundler and optimization settings am I using?
+
+## Current Component Code
+```typescript
+// [Insert the WebsiteCarousel component code here]
+import React, { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { logger } from "@shared/logger";
+
+// ... [rest of the current component code]
+```
+
+## Optimization Goals
+
+### 🚀 Performance Improvements
+1. **Memory Management**: Better cleanup of timeouts, intervals, and DOM elements
+2. **Animation Performance**: Replace setInterval with requestAnimationFrame for smooth auto-advance
+3. **Preloading Strategy**: Optimize iframe preloading with timeout protection
+4. **Re-render Optimization**: Use React.memo, useCallback, useMemo where appropriate
+5. **Bundle Size**: Ensure no unnecessary dependencies are added
+
+### 🛡️ Robustness & Error Handling
+1. **Loading States**: Better failsafe mechanisms for stuck loading states
+2. **Network Errors**: Graceful handling of iframe loading failures
+3. **Edge Cases**: Handle empty arrays, invalid indices, rapid navigation
+4. **Browser Compatibility**: Ensure cross-browser compatibility for iframe handling
+5. **Mobile Responsiveness**: Touch-friendly navigation and responsive design
+
+### 🎯 User Experience Enhancements
+1. **Accessibility**: ARIA labels, keyboard navigation, screen reader support
+2. **Visual Feedback**: Loading states, hover effects, transition animations
+3. **Navigation Options**: Keyboard shortcuts, dot indicators, swipe gestures (if applicable)
+4. **Auto-pause Logic**: Smart pausing when user interacts
+5. **Visual Polish**: Smooth transitions, modern UI patterns
+
+### 🧹 Code Quality Improvements
+1. **TypeScript**: Proper typing for all props, state, and functions
+2. **Error Boundaries**: Integration with existing error handling patterns
+3. **Testing**: Make component more testable with better separation of concerns
+4. **Documentation**: Clear JSDoc comments for complex functions
+5. **Consistency**: Match existing code patterns and naming conventions
+
+## Specific Technical Requirements
+
+### Dependencies to Consider
+- Keep existing Framer Motion for animations
+- Maintain lucide-react icons
+- Use existing logger system
+- Integrate with current CSS/styling approach
+- Don't add unnecessary new dependencies
+
+### Key Areas for Optimization
+
+#### 1. Auto-Advance Mechanism
+```typescript
+// Current problematic code - analyze and improve:
+useEffect(() => {
+  if (!isPaused) {
+    const interval = setInterval(() => {
+      const nextIndex = currentIndex === websites.length - 1 ? 0 : currentIndex + 1;
+      if (!preloadedFrames.has(nextIndex)) {
+        setIsLoading(true);
+      }
+      setCurrentIndex(nextIndex);
+    }, 8000);
+    return () => clearInterval(interval);
+  }
+}, [isPaused, currentIndex, preloadedFrames, websites.length]);
+```
+
+#### 2. Preloading Strategy
+```typescript
+// Current preloading code - optimize for better performance:
+const preloadAllFrames = () => {
+  websites.forEach((website, index) => {
+    const iframe = document.createElement('iframe');
+    iframe.src = website.url;
+    // ... current implementation
+  });
+};
+```
+
+#### 3. State Management
+```typescript
+// Current state - consolidate and optimize:
+const [currentIndex, setCurrentIndex] = useState(0);
+const [isLoading, setIsLoading] = useState(false);
+const [preloadedFrames, setPreloadedFrames] = useState<Set<number>>(new Set());
+const [isPaused, setIsPaused] = useState(false);
+```
+
+## Implementation Instructions
+
+Please provide:
+
+1. **Optimized Component**: Complete rewritten component with improvements
+2. **Migration Guide**: Step-by-step instructions for updating the existing code
+3. **Type Definitions**: Any new TypeScript interfaces or types needed
+4. **CSS/Styling Changes**: Updates to styles that align with my current system
+5. **Testing Suggestions**: How to test the new functionality
+6. **Performance Metrics**: Key metrics to monitor for performance improvements
+
+## Integration Requirements
+
+Ensure the optimized solution:
+- ✅ Maintains the same public API/props interface
+- ✅ Uses existing project dependencies where possible
+- ✅ Follows current code style and patterns
+- ✅ Integrates with existing logger system
+- ✅ Maintains current responsive design approach
+- ✅ Preserves all existing functionality
+- ✅ Works with current build system
+
+## Questions to Address
+
+1. **Should we use a reducer instead of multiple useState calls?**
+2. **Is there a better way to handle iframe preloading in our current setup?**
+3. **Should we extract carousel logic into a custom hook?**
+4. **Are there any performance monitoring tools already in place I should integrate with?**
+5. **What's the best way to handle the iframe security/sandbox settings for our use case?**
+
+## Expected Deliverables
+
+1. **Fully optimized WebsiteCarousel component**
+2. **List of changes made with explanations**
+3. **Any new utility functions or hooks created**
+4. **Updated prop types or interfaces**
+5. **Performance improvement documentation**
+6. **Migration checklist for deployment**
+
+---
+
+**Note**: Please analyze my existing codebase first to understand the current patterns, dependencies, and architecture before providing the optimized solution. This will ensure the improvements integrate seamlessly with the rest of the application.

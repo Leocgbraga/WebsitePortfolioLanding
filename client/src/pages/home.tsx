@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import WebsiteCarousel from "@/components/website-carousel";
+import OptimizedWebsiteCarousel from "@/components/optimized-website-carousel";
 import ServicesSection from "@/components/services-section";
 import TeamSection from "@/components/team-section";
 import ContactSection from "@/components/contact-section";
@@ -21,7 +21,7 @@ export default function Home() {
       <Navigation />
       <main>
         <HeroSection />
-        <WebsiteCarousel />
+        <OptimizedWebsiteCarousel />
         <ServicesSection />
         <TeamSection />
         <ContactSection />
