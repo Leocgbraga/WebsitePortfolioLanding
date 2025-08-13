@@ -68,7 +68,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             data-testid="text-hero-subtitle"
           >
-            Transforming your vision into digital reality
+            Your complete solution for digital design, development, and maintenance.
           </motion.h2>
           
           <motion.div 
