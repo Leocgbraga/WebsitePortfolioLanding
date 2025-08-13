@@ -34,13 +34,13 @@ const PARTICLE_CONFIG = {
   attractionStrength: 0.02,
   returnStrength: 0.01,
   colors: {
-    primary: 'rgba(45, 128, 255, 0.12)', // ds-azure
-    secondary: 'rgba(216, 230, 255, 0.08)', // ds-lavender
-    connection: 'rgba(45, 128, 255, 0.06)'
+    primary: 'rgba(45, 128, 255, 0.8)', // ds-azure - made much more visible
+    secondary: 'rgba(216, 230, 255, 0.6)', // ds-lavender - made much more visible
+    connection: 'rgba(45, 128, 255, 0.3)'
   },
   sizes: {
-    min: 2,
-    max: 4
+    min: 3,
+    max: 6
   }
 };
 
@@ -80,6 +80,12 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
     const particleCount = getParticleCount();
     const particles: Particle[] = [];
 
+    console.log('ParticleField: Initializing particles', { 
+      count: particleCount, 
+      width, 
+      height 
+    });
+
     for (let i = 0; i < particleCount; i++) {
       const x = Math.random() * width;
       const y = Math.random() * height;
@@ -102,6 +108,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
 
     particlesRef.current = particles;
     isInitializedRef.current = true;
+    console.log('ParticleField: Particles initialized successfully');
   }, []);
 
   // Update particle positions
@@ -165,6 +172,11 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
     
     const particles = particlesRef.current;
     
+    if (particles.length === 0) {
+      console.log('ParticleField: No particles to draw');
+      return;
+    }
+    
     // Draw connections first (behind particles)
     if (!isReducedMotion) {
       ctx.strokeStyle = PARTICLE_CONFIG.colors.connection;
@@ -216,8 +228,10 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const width = canvas.width;
-    const height = canvas.height;
+    // Use logical dimensions for calculations, not pixel dimensions
+    const rect = canvas.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
     const deltaTime = 16; // Approximate 60fps
 
     updateParticles(width, height, deltaTime);
@@ -252,19 +266,33 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
 
+    console.log('ParticleField: Canvas resized', { 
+      width: canvas.width, 
+      height: canvas.height, 
+      dpr,
+      rectWidth: rect.width,
+      rectHeight: rect.height
+    });
+
     const ctx = canvas.getContext('2d');
     if (ctx) {
       ctx.scale(dpr, dpr);
+      console.log('ParticleField: Canvas context scaled');
     }
 
-    // Reinitialize particles with new dimensions
-    initializeParticles(canvas.width, canvas.height);
+    // Reinitialize particles with new dimensions (use logical dimensions, not pixel dimensions)
+    initializeParticles(rect.width, rect.height);
   }, [initializeParticles]);
 
   // Setup and cleanup
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      console.log('ParticleField: Canvas not found');
+      return;
+    }
+
+    console.log('ParticleField: Initializing...');
 
     // Check for reduced motion preference
     setIsReducedMotion(getReducedMotion());
@@ -279,8 +307,11 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
     // Start animation
     animationFrameRef.current = requestAnimationFrame(animate);
 
+    console.log('ParticleField: Animation started');
+
     // Cleanup
     return () => {
+      console.log('ParticleField: Cleaning up...');
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       
@@ -293,11 +324,12 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({ className = '' }) 
   return (
     <canvas
       ref={canvasRef}
-      className={`${className} pointer-events-none w-full h-full`}
+      className={`${className} pointer-events-none w-full h-full bg-red-500/20`}
       style={{
         display: 'block',
         width: '100%',
-        height: '100%'
+        height: '100%',
+        minHeight: '100vh'
       }}
       aria-hidden="true"
       role="presentation"

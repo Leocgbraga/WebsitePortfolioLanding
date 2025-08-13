@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
-import { ParticleField } from "./particle-field";
+import { SimpleParticleField } from "./simple-particle-field";
 import { logger } from "@shared/logger";
 
 export default function HeroSection() {
@@ -41,7 +41,7 @@ export default function HeroSection() {
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden hero-gradient"
     >
       {/* Interactive Particle Field Background */}
-      <ParticleField className="absolute inset-0 z-0" />
+      <SimpleParticleField className="absolute inset-0 z-0" />
       
       <motion.div 
         className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full"
