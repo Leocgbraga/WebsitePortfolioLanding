@@ -196,6 +196,7 @@ export function AppLogger() {
   // Track memory usage periodically (development only)
   useEffect(() => {
     if (process.env.NODE_ENV === 'development' && 'memory' in performance) {
+      /* PERFORMANCE WARNING: Using setInterval for repeated operations can be inefficient. Consider using requestAnimationFrame for better performance if this involves DOM updates. */
       const memoryInterval = setInterval(() => {
         const memory = (performance as any).memory;
         if (memory) {

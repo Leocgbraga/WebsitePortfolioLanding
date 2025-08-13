@@ -34,6 +34,7 @@ export default function ServicesSection() {
           viewport={{ once: true }}
         >
           {/* Website Refresh Card */}
+          {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
           <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-website-refresh">
             <CardHeader className="text-center mb-4 sm:mb-6 p-0">
               <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Website Refresh</CardTitle>
@@ -73,6 +74,7 @@ export default function ServicesSection() {
           </Card>
           
           {/* Complete Overhaul Card */}
+          {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
           <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-2 border-ds-azure" data-testid="card-complete-overhaul">
             <CardHeader className="text-center mb-4 sm:mb-6 p-0">
               <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Built From Scratch</CardTitle>

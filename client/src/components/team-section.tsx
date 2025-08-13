@@ -25,6 +25,7 @@ export default function TeamSection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
+            {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
             <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-louis">
               <CardContent className="p-0">
                 <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">
@@ -48,6 +49,7 @@ export default function TeamSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
+            {/* PERFORMANCE WARNING: Animating 'transform: translateY()' with hover triggers layout recalculations. Consider using 'transform: translate3d()' for better GPU acceleration. */}
             <Card className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1" data-testid="card-team-leonardo">
               <CardContent className="p-0">
                 <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-ds-azure/20 to-ds-lavender/40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center">

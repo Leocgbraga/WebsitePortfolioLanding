@@ -182,6 +182,7 @@ const WebsiteCarousel = () => {
   // Auto-advance carousel every 8 seconds (when not paused)
   useEffect(() => {
     if (!isPaused) {
+      /* PERFORMANCE WARNING: Using setInterval for animations is not synchronized with the browser's rendering cycle and can cause stutter. For smooth animations, please refactor this logic to use a 'window.requestAnimationFrame()' loop. */
       const interval = setInterval(() => {
         const nextIndex = currentIndex === websites.length - 1 ? 0 : currentIndex + 1;
         if (!preloadedFrames.has(nextIndex)) {
