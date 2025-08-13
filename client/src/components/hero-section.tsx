@@ -95,14 +95,14 @@ export default function HeroSection() {
 
       {/* Scroll Indicator */}
       <motion.div 
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex justify-center"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
       >
         <button
           onClick={() => scrollToSection("past-work")}
-          className="flex flex-col items-center space-y-2 group cursor-pointer"
+          className="flex flex-col items-center justify-center space-y-2 group cursor-pointer text-center"
           data-testid="button-scroll-indicator"
           aria-label="Scroll to next section"
         >
