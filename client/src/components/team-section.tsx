@@ -31,7 +31,7 @@ export default function TeamSection() {
               <CardContent className="p-0">
                 <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6">
                   <img 
-                    src={louisImage} 
+                    src={leonardoImage} 
                     alt="Louis - Lead Developer" 
                     className="w-full h-full object-cover rounded-full shadow-lg border-4 border-white"
                   />
@@ -59,7 +59,7 @@ export default function TeamSection() {
               <CardContent className="p-0">
                 <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6">
                   <img 
-                    src={leonardoImage} 
+                    src={louisImage} 
                     alt="Leonardo - Creative Director" 
                     className="w-full h-full object-cover rounded-full shadow-lg border-4 border-white"
                   />
