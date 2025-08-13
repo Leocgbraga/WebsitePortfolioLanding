@@ -98,25 +98,25 @@ export default function HeroSection() {
 
       {/* Scroll Indicator - Perfectly Centered */}
       <motion.div 
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+        className="absolute bottom-8 left-0 right-0 z-20 pointer-events-none"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
       >
-        <div className="flex flex-col items-center justify-center">
+        <div className="flex justify-center items-center w-full">
           <button
             onClick={() => scrollToSection("past-work")}
-            className="flex flex-col items-center justify-center space-y-2 group cursor-pointer"
+            className="flex flex-col items-center justify-center space-y-2 group cursor-pointer pointer-events-auto"
             data-testid="button-scroll-indicator"
             aria-label="Scroll to next section"
           >
-            <span className="text-ds-night/60 text-sm font-medium group-hover:text-ds-azure transition-colors duration-200 text-center whitespace-nowrap">
+            <span className="text-ds-night/60 text-sm font-medium group-hover:text-ds-azure transition-colors duration-200 block text-center">
               Scroll to explore
             </span>
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className="p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-lg group-hover:bg-ds-azure/10 group-hover:shadow-xl transition-all duration-200 mx-auto"
+              className="flex items-center justify-center p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-lg group-hover:bg-ds-azure/10 group-hover:shadow-xl transition-all duration-200"
             >
               <ChevronDown className="w-6 h-6 text-ds-azure" />
             </motion.div>
