@@ -58,7 +58,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-hero-title"
           >
-            Custom website design, <span className="text-ds-azure font-black">based in San Diego</span>
+            Custom website design, <span className="text-ds-azure font-black">for faith communities</span>
           </motion.h1>
           
           <motion.h2 
