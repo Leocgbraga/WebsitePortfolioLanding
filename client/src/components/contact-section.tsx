@@ -14,10 +14,10 @@ export default function ContactSection() {
           className="text-center"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6 sm:mb-8" data-testid="text-contact-title">
-            Let's Build Something Together
+            Let's Start the Conversation
           </h2>
           <p className="text-lg sm:text-xl text-ds-night/70 mb-8 sm:mb-12" data-testid="text-contact-subtitle">
-            Ready to transform your digital presence? Schedule a call and let's discuss your project.
+            Ready for a website that helps your ministry thrive? Schedule a free, no-obligation consultation today.
           </p>
         </motion.div>
         

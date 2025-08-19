@@ -40,8 +40,7 @@ export default function ServicesSection() {
               <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Website Refresh</CardTitle>
               <div className="text-3xl sm:text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-refresh">Starting at $1,000</div>
               <p className="text-ds-night/70 leading-relaxed">
-                Perfect for modernizing your existing site with a new design using your current content. 
-                Breathe new life into your digital presence with contemporary aesthetics and improved user experience.
+                Perfect for giving your existing website a modern, welcoming new look. We use your current content and gently refresh the design, making it feel new without losing your church's unique identity.
               </p>
             </CardHeader>
             <CardContent className="p-0">
@@ -80,8 +79,7 @@ export default function ServicesSection() {
               <CardTitle className="text-xl sm:text-2xl font-bold text-ds-night mb-2">Built From Scratch</CardTitle>
               <div className="text-3xl sm:text-4xl font-bold text-ds-azure mb-4" data-testid="text-price-overhaul">Starting at $2,000</div>
               <p className="text-ds-night/70 leading-relaxed">
-                A full redesign complete with professionally crafted content to tell your unique story. 
-                Transform your entire digital identity with strategic messaging and stunning visuals.
+                For when you need a brand new digital home for your ministry. We'll partner with you to create a stunning, strategic website from the ground up that truly tells your story.
               </p>
             </CardHeader>
             <CardContent className="p-0">
@@ -144,7 +142,7 @@ export default function ServicesSection() {
           
           {/* CTA */}
           <div className="text-center">
-            <h4 className="text-xl font-semibold text-ds-night mb-6">Have a different project in mind?</h4>
+            <h4 className="text-xl font-semibold text-ds-night mb-6">Have something in mind?</h4>
             <Button 
               onClick={() => scrollToSection("contact")}
               className="bg-ds-azure text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-ds-azure/90 transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl"

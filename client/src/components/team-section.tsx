@@ -85,10 +85,7 @@ export default function TeamSection() {
           viewport={{ once: true }}
         >
           <p className="text-lg text-ds-night/80 leading-relaxed" data-testid="text-team-description">
-            Daedastream was founded by passionate developers who recognized the need for high-quality, 
-            custom digital solutions in today's competitive landscape. We believe that every organization 
-            deserves a digital presence that truly represents their unique identity and connects 
-            meaningfully with their audience.
+            We're a small, dedicated team who believes that good people doing good work deserve a great website. We saw too many churches and local non-profits struggling with outdated, stressful technology, and we knew there was a better way. Our mission is simple: to be your trusted partner, taking care of all the tech so you can focus on what matters most: your community.
           </p>
         </motion.div>
       </div>
