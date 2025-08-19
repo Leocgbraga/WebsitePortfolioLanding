@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
 
 export default function ContactSection() {
-
-
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-20" aria-labelledby="contact-heading">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -13,7 +11,7 @@ export default function ContactSection() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6 sm:mb-8" data-testid="text-contact-title">
+          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6 sm:mb-8" data-testid="text-contact-title">
             Let's Start the Conversation
           </h2>
           <p className="text-lg sm:text-xl text-ds-night/70 mb-8 sm:mb-12" data-testid="text-contact-subtitle">

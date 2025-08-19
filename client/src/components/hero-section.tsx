@@ -43,6 +43,8 @@ export default function HeroSection() {
       ref={heroRef}
       id="hero" 
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden hero-gradient"
+      aria-labelledby="hero-heading"
+      role="banner"
     >
       {/* Interactive Particle Field Background */}
       {showParticles && <SimpleParticleField className="absolute inset-0 z-0" />}
@@ -57,6 +59,7 @@ export default function HeroSection() {
           style={{ willChange: "opacity" }}
         >
           <motion.h1 
+            id="hero-heading"
             className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight text-center w-full"
             initial={{ opacity: 0, transform: "translateY(20px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)" }}

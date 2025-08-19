@@ -12,7 +12,7 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" className="py-20 bg-ds-lavender">
+    <section id="services" className="py-20 bg-ds-lavender" aria-labelledby="services-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12 sm:mb-16"
@@ -21,7 +21,7 @@ export default function ServicesSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-4" data-testid="text-services-title">Our Packages</h2>
+          <h2 id="services-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-4" data-testid="text-services-title">Our Packages</h2>
           <p className="text-lg sm:text-xl text-ds-night/70" data-testid="text-services-subtitle">Clear pricing for foundational web services</p>
         </motion.div>
         

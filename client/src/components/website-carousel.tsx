@@ -231,7 +231,7 @@ const WebsiteCarousel = () => {
   }, [currentIndex, preloadedFrames]);
 
   return (
-    <section id="past-work" className="py-16 sm:py-20 lg:py-24 bg-ds-lavender/30">
+    <section id="past-work" className="py-16 sm:py-20 lg:py-24 bg-ds-lavender/30" aria-labelledby="portfolio-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div 
@@ -241,7 +241,7 @@ const WebsiteCarousel = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6" data-testid="text-past-work-title">
+          <h2 id="portfolio-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ds-night mb-6" data-testid="text-past-work-title">
             Past Work
           </h2>
           <p className="text-lg sm:text-xl text-ds-night/70 max-w-3xl mx-auto leading-relaxed" data-testid="text-past-work-description">
