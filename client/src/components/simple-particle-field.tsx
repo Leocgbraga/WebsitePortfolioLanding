@@ -29,7 +29,7 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
 
     console.log('SimpleParticleField: Creating particles', { width, height, count: particleCount });
 
-    const now = Date.now();
+    const now = performance.now();
     for (let i = 0; i < particleCount; i++) {
       const targetOpacity = 0.4 + Math.random() * 0.3;
       particles.push({
@@ -41,7 +41,7 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
         opacity: 0, // Start invisible for smooth fade-in
         targetOpacity: targetOpacity,
         color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF',
-        birthTime: now + (i * 15) // Stagger appearance by 15ms each
+        birthTime: now + 400 + (i * 15) // Start after 400ms delay, then stagger by 15ms each
       });
     }
 

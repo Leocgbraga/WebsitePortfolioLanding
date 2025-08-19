@@ -16,14 +16,11 @@ export default function HeroSection() {
       scrollPosition: window.scrollY
     });
 
-    // Delay particle field to avoid competing with initial animations
-    const particleTimer = setTimeout(() => {
-      setShowParticles(true);
-    }, 600); // Start after main animations begin
+    // Show particles immediately to avoid hot reload issues
+    setShowParticles(true);
 
     return () => {
       logger.info('HeroSection', 'Component unmounted');
-      clearTimeout(particleTimer);
     };
   }, []);
 
@@ -47,7 +44,7 @@ export default function HeroSection() {
       id="hero" 
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden hero-gradient"
     >
-      {/* Interactive Particle Field Background - Delayed for Performance */}
+      {/* Interactive Particle Field Background */}
       {showParticles && <SimpleParticleField className="absolute inset-0 z-0" />}
       
       {/* Main Content Container - Perfectly Centered */}
