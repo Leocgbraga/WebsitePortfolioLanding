@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { SimpleParticleField } from "./simple-particle-field";
 import { logger } from "@shared/logger";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
+  const [showParticles, setShowParticles] = useState(false);
 
   useEffect(() => {
     logger.info('HeroSection', 'Component mounted', {
@@ -15,8 +16,14 @@ export default function HeroSection() {
       scrollPosition: window.scrollY
     });
 
+    // Delay particle field to avoid competing with initial animations
+    const particleTimer = setTimeout(() => {
+      setShowParticles(true);
+    }, 800); // Start after main animations complete
+
     return () => {
       logger.info('HeroSection', 'Component unmounted');
+      clearTimeout(particleTimer);
     };
   }, []);
 
@@ -40,22 +47,24 @@ export default function HeroSection() {
       id="hero" 
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden hero-gradient"
     >
-      {/* Interactive Particle Field Background */}
-      <SimpleParticleField className="absolute inset-0 z-0" />
+      {/* Interactive Particle Field Background - Delayed for Performance */}
+      {showParticles && <SimpleParticleField className="absolute inset-0 z-0" />}
       
       {/* Main Content Container - Perfectly Centered */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center w-full min-h-screen px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="flex flex-col items-center justify-center text-center max-w-6xl mx-auto w-full"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          style={{ willChange: "opacity" }}
         >
           <motion.h1 
             className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-ds-night mb-6 sm:mb-8 leading-tight tracking-tight text-center w-full"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            initial={{ opacity: 0, transform: "translateY(20px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
+            style={{ willChange: "opacity, transform" }}
             data-testid="text-hero-title"
           >
             Custom website design, <span className="text-ds-azure font-black">for faith communities</span>
@@ -63,9 +72,10 @@ export default function HeroSection() {
           
           <motion.h2 
             className="text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-ds-night/90 mb-12 sm:mb-16 leading-relaxed text-center w-full"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            initial={{ opacity: 0, transform: "translateY(20px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
+            style={{ willChange: "opacity, transform" }}
             data-testid="text-hero-subtitle"
           >
             Development and maintenance made effortless
@@ -73,9 +83,10 @@ export default function HeroSection() {
           
           <motion.div 
             className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+            initial={{ opacity: 0, transform: "translateY(20px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
+            style={{ willChange: "opacity, transform" }}
           >
             <Button
               onClick={() => scrollToSection("past-work")}
@@ -99,9 +110,10 @@ export default function HeroSection() {
       {/* Scroll Indicator - Perfectly Centered */}
       <motion.div 
         className="absolute bottom-8 left-0 right-0 z-20 pointer-events-none"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.5, ease: "easeOut" }}
+        style={{ willChange: "opacity" }}
       >
         <div className="flex justify-center items-center w-full">
           <button

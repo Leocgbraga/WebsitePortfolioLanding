@@ -18,11 +18,12 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameRef = useRef<number>();
   const particlesRef = useRef<Particle[]>([]);
+  const lastFrameTime = useRef<number>(0);
 
-  // Initialize particles
+  // Initialize particles with reduced count for performance
   const initializeParticles = useCallback((width: number, height: number) => {
     const particles: Particle[] = [];
-    const particleCount = 50; // Simple count
+    const particleCount = 30; // Reduced from 50 for better performance
 
     console.log('SimpleParticleField: Creating particles', { width, height, count: particleCount });
 
@@ -30,10 +31,10 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        size: 3 + Math.random() * 4,
-        opacity: 0.6 + Math.random() * 0.4,
+        vx: (Math.random() - 0.5) * 0.3, // Reduced speed for smoother animation
+        vy: (Math.random() - 0.5) * 0.3,
+        size: 2 + Math.random() * 3, // Slightly smaller particles
+        opacity: 0.4 + Math.random() * 0.3, // Lower opacity
         color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF'
       });
     }
@@ -42,40 +43,64 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
     console.log('SimpleParticleField: Particles created:', particles.length);
   }, []);
 
-  // Animation loop
-  const animate = useCallback(() => {
+  // Optimized animation loop with frame rate limiting
+  const animate = useCallback((currentTime: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Limit to ~30fps for better performance (33ms between frames)
+    if (currentTime - lastFrameTime.current < 33) {
+      animationFrameRef.current = requestAnimationFrame(animate);
+      return;
+    }
+    lastFrameTime.current = currentTime;
+
     const rect = canvas.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
 
-    // Clear canvas
-    ctx.clearRect(0, 0, width, height);
+    // Clear canvas efficiently
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Update and draw particles
+    // Batch particle operations for better performance
     const particles = particlesRef.current;
     
+    // Update all positions first
     particles.forEach((particle) => {
-      // Update position
       particle.x += particle.vx;
       particle.y += particle.vy;
 
-      // Bounce off edges
-      if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-      if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+      // Efficient boundary checks
+      if (particle.x <= 0 || particle.x >= width) {
+        particle.vx *= -1;
+        particle.x = Math.max(0, Math.min(width, particle.x));
+      }
+      if (particle.y <= 0 || particle.y >= height) {
+        particle.vy *= -1;
+        particle.y = Math.max(0, Math.min(height, particle.y));
+      }
+    });
 
-      // Keep in bounds
-      particle.x = Math.max(0, Math.min(width, particle.x));
-      particle.y = Math.max(0, Math.min(height, particle.y));
+    // Batch draw operations by color for efficiency
+    const blueParticles = particles.filter(p => p.color === '#2D80FF');
+    const lightBlueParticles = particles.filter(p => p.color === '#D8E6FF');
 
-      // Draw particle
+    // Draw blue particles
+    ctx.fillStyle = '#2D80FF';
+    blueParticles.forEach(particle => {
       ctx.globalAlpha = particle.opacity;
-      ctx.fillStyle = particle.color;
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Draw light blue particles
+    ctx.fillStyle = '#D8E6FF';
+    lightBlueParticles.forEach(particle => {
+      ctx.globalAlpha = particle.opacity;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       ctx.fill();
