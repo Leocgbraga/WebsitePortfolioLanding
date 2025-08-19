@@ -31,17 +31,17 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
 
     const now = Date.now();
     for (let i = 0; i < particleCount; i++) {
-      const targetOpacity = 0.4 + Math.random() * 0.3;
+      const targetOpacity = 0.8 + Math.random() * 0.2; // Much more visible for debugging
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.3, // Reduced speed for smoother animation
-        vy: (Math.random() - 0.5) * 0.3,
-        size: 2 + Math.random() * 3, // Slightly smaller particles
-        opacity: 0, // Start invisible for fade-in effect
+        vx: (Math.random() - 0.5) * 0.5, // Slightly faster for visibility
+        vy: (Math.random() - 0.5) * 0.5,
+        size: 4 + Math.random() * 4, // Larger particles for debugging
+        opacity: targetOpacity, // Start fully visible for debugging
         targetOpacity: targetOpacity,
         color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF',
-        birthTime: now + (i * 20) // Stagger appearance by 20ms each
+        birthTime: now // No delay for debugging
       });
     }
 
@@ -177,7 +177,8 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
       style={{
         display: 'block',
         width: '100%',
-        height: '100%'
+        height: '100%',
+        backgroundColor: 'rgba(255, 0, 0, 0.1)' // Temporary red tint to see canvas bounds
       }}
       aria-hidden="true"
       role="presentation"

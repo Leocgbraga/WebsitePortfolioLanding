@@ -16,14 +16,11 @@ export default function HeroSection() {
       scrollPosition: window.scrollY
     });
 
-    // Delay particle field to avoid competing with initial animations
-    const particleTimer = setTimeout(() => {
-      setShowParticles(true);
-    }, 800); // Start after main animations complete
+    // Show particles immediately for debugging
+    setShowParticles(true);
 
     return () => {
       logger.info('HeroSection', 'Component unmounted');
-      clearTimeout(particleTimer);
     };
   }, []);
 
