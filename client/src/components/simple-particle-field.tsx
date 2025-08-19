@@ -31,17 +31,17 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
 
     const now = Date.now();
     for (let i = 0; i < particleCount; i++) {
-      const targetOpacity = 0.8 + Math.random() * 0.2; // Much more visible for debugging
+      const targetOpacity = 0.4 + Math.random() * 0.3;
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.5, // Slightly faster for visibility
-        vy: (Math.random() - 0.5) * 0.5,
-        size: 4 + Math.random() * 4, // Larger particles for debugging
-        opacity: targetOpacity, // Start fully visible for debugging
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        size: 2 + Math.random() * 3,
+        opacity: 0, // Start invisible for smooth fade-in
         targetOpacity: targetOpacity,
         color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF',
-        birthTime: now // No delay for debugging
+        birthTime: now + (i * 15) // Stagger appearance by 15ms each
       });
     }
 
@@ -78,12 +78,12 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
     particles.forEach((particle) => {
       // Handle fade-in transition
       if (currentTime >= particle.birthTime) {
-        const fadeInDuration = 800; // 800ms fade-in
+        const fadeInDuration = 600; // 600ms fade-in for smoother appearance
         const timeSinceBirth = currentTime - particle.birthTime;
         if (timeSinceBirth < fadeInDuration) {
           // Smooth fade-in using easing
           const progress = timeSinceBirth / fadeInDuration;
-          const easedProgress = 1 - Math.pow(1 - progress, 3); // Ease-out cubic
+          const easedProgress = 1 - Math.pow(1 - progress, 2); // Ease-out quadratic for smoother feel
           particle.opacity = particle.targetOpacity * easedProgress;
         } else {
           particle.opacity = particle.targetOpacity;
@@ -177,8 +177,7 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
       style={{
         display: 'block',
         width: '100%',
-        height: '100%',
-        backgroundColor: 'rgba(255, 0, 0, 0.1)' // Temporary red tint to see canvas bounds
+        height: '100%'
       }}
       aria-hidden="true"
       role="presentation"
