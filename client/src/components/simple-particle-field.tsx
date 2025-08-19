@@ -7,7 +7,9 @@ interface Particle {
   vy: number;
   size: number;
   opacity: number;
+  targetOpacity: number;
   color: string;
+  birthTime: number;
 }
 
 interface SimpleParticleFieldProps {
@@ -20,22 +22,26 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
   const particlesRef = useRef<Particle[]>([]);
   const lastFrameTime = useRef<number>(0);
 
-  // Initialize particles with reduced count for performance
+  // Initialize particles with smooth fade-in transition
   const initializeParticles = useCallback((width: number, height: number) => {
     const particles: Particle[] = [];
-    const particleCount = 30; // Reduced from 50 for better performance
+    const particleCount = 45; // Increased count as requested
 
     console.log('SimpleParticleField: Creating particles', { width, height, count: particleCount });
 
+    const now = Date.now();
     for (let i = 0; i < particleCount; i++) {
+      const targetOpacity = 0.4 + Math.random() * 0.3;
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.3, // Reduced speed for smoother animation
         vy: (Math.random() - 0.5) * 0.3,
         size: 2 + Math.random() * 3, // Slightly smaller particles
-        opacity: 0.4 + Math.random() * 0.3, // Lower opacity
-        color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF'
+        opacity: 0, // Start invisible for fade-in effect
+        targetOpacity: targetOpacity,
+        color: Math.random() > 0.5 ? '#2D80FF' : '#D8E6FF',
+        birthTime: now + (i * 20) // Stagger appearance by 20ms each
       });
     }
 
@@ -68,29 +74,46 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
     // Batch particle operations for better performance
     const particles = particlesRef.current;
     
-    // Update all positions first
+    // Update all positions and fade-in animation
     particles.forEach((particle) => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      // Efficient boundary checks
-      if (particle.x <= 0 || particle.x >= width) {
-        particle.vx *= -1;
-        particle.x = Math.max(0, Math.min(width, particle.x));
+      // Handle fade-in transition
+      if (currentTime >= particle.birthTime) {
+        const fadeInDuration = 800; // 800ms fade-in
+        const timeSinceBirth = currentTime - particle.birthTime;
+        if (timeSinceBirth < fadeInDuration) {
+          // Smooth fade-in using easing
+          const progress = timeSinceBirth / fadeInDuration;
+          const easedProgress = 1 - Math.pow(1 - progress, 3); // Ease-out cubic
+          particle.opacity = particle.targetOpacity * easedProgress;
+        } else {
+          particle.opacity = particle.targetOpacity;
+        }
       }
-      if (particle.y <= 0 || particle.y >= height) {
-        particle.vy *= -1;
-        particle.y = Math.max(0, Math.min(height, particle.y));
+
+      // Update position only if particle is visible
+      if (particle.opacity > 0) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        // Efficient boundary checks
+        if (particle.x <= 0 || particle.x >= width) {
+          particle.vx *= -1;
+          particle.x = Math.max(0, Math.min(width, particle.x));
+        }
+        if (particle.y <= 0 || particle.y >= height) {
+          particle.vy *= -1;
+          particle.y = Math.max(0, Math.min(height, particle.y));
+        }
       }
     });
 
-    // Batch draw operations by color for efficiency
-    const blueParticles = particles.filter(p => p.color === '#2D80FF');
-    const lightBlueParticles = particles.filter(p => p.color === '#D8E6FF');
+    // Batch draw operations by color for efficiency, only draw visible particles
+    const visibleBlueParticles = particles.filter(p => p.color === '#2D80FF' && p.opacity > 0);
+    const visibleLightBlueParticles = particles.filter(p => p.color === '#D8E6FF' && p.opacity > 0);
 
     // Draw blue particles
     ctx.fillStyle = '#2D80FF';
-    blueParticles.forEach(particle => {
+    visibleBlueParticles.forEach(particle => {
       ctx.globalAlpha = particle.opacity;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
@@ -99,7 +122,7 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
 
     // Draw light blue particles
     ctx.fillStyle = '#D8E6FF';
-    lightBlueParticles.forEach(particle => {
+    visibleLightBlueParticles.forEach(particle => {
       ctx.globalAlpha = particle.opacity;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
