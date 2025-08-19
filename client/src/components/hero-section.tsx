@@ -78,7 +78,7 @@ export default function HeroSection() {
             style={{ willChange: "opacity, transform" }}
             data-testid="text-hero-subtitle"
           >
-            Development and maintenance made effortless
+            Make your web presence effortless
           </motion.h2>
           
           <motion.div 
