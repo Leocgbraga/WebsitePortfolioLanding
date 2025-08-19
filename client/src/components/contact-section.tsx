@@ -91,7 +91,6 @@ export default function ContactSection() {
                     <div>
                       <h4 className="font-semibold text-ds-night mb-1">Office Hours</h4>
                       <p className="text-ds-night/70 text-sm">Monday - Friday: 9AM - 6PM PST</p>
-                      <p className="text-ds-night/70 text-sm">Saturday: 10AM - 4PM PST</p>
                     </div>
                   </div>
                 </div>
