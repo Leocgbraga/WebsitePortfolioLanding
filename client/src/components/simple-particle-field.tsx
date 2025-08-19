@@ -71,15 +71,8 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
     // Clear canvas efficiently
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Debug: Draw a test circle to verify canvas is working
-    ctx.fillStyle = 'red';
-    ctx.beginPath();
-    ctx.arc(100, 100, 20, 0, Math.PI * 2);
-    ctx.fill();
-
     // Batch particle operations for better performance
     const particles = particlesRef.current;
-    console.log('Animation frame - particles count:', particles.length, 'first particle:', particles[0]);
     
     // Update all positions and fade-in animation
     particles.forEach((particle) => {
@@ -120,24 +113,20 @@ export const SimpleParticleField: React.FC<SimpleParticleFieldProps> = ({ classN
 
     // Draw blue particles
     ctx.fillStyle = '#2D80FF';
-    console.log('Drawing blue particles:', visibleBlueParticles.length);
-    visibleBlueParticles.forEach((particle, i) => {
+    visibleBlueParticles.forEach(particle => {
       ctx.globalAlpha = particle.opacity;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       ctx.fill();
-      if (i === 0) console.log('First blue particle:', particle);
     });
 
     // Draw light blue particles
     ctx.fillStyle = '#D8E6FF';
-    console.log('Drawing light blue particles:', visibleLightBlueParticles.length);
-    visibleLightBlueParticles.forEach((particle, i) => {
+    visibleLightBlueParticles.forEach(particle => {
       ctx.globalAlpha = particle.opacity;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       ctx.fill();
-      if (i === 0) console.log('First light blue particle:', particle);
     });
 
     ctx.globalAlpha = 1;
